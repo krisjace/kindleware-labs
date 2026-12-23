@@ -138,6 +138,9 @@ ships these fixes and behaviours today:
   dependency that two packages both request (a diamond in the dependency
   graph) and can try to install it twice. `kpm-get` installs each shared
   dependency once, so suites with overlapping dependencies install cleanly.
+  We identified this and filed the fix upstream as
+  [KindleModding/KPM #11](https://github.com/KindleModding/KPM/pull/11) on
+  2026-12-23; `kpm-get` ships it today whether or not upstream merges it.
 - **The read-write window is handled for you.** For installs that must write to
   the read-only root filesystem, `kpm-get` opens the read-write window before
   the operation and restores read-only afterwards, the same thing `kpm-rw` does
@@ -158,6 +161,19 @@ kpm install pw3utils
 ```
 
 For everything else, `kpm-get` is the tool to use.
+
+### Upstream track record
+
+We find bugs and limitations in stock KPM, fix them in `kpm-get` first, and
+raise them upstream where we can. The diamond-dependency fix above is filed as
+[KindleModding/KPM #11](https://github.com/KindleModding/KPM/pull/11)
+(2026-12-23). Two more improvements are identified and we intend to propose them
+upstream: KPM's resolver pins each installed transitive dependency, so a
+meta-package cannot cascade upgrades to its members (the reason
+`kindleware-update` exists), and KPM replaces files by removing and recreating
+them during an install, where a temp-file-and-rename swap would close the brief
+mid-install gap. Any patch we file upstream will be linked here, so the origin
+and the credit stay on record even if the change later lands in KPM itself.
 
 ## Keeping the suite up to date
 
