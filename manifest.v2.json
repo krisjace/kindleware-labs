@@ -82,11 +82,11 @@
       "description": "Evolving OS-level add-on layer for the Kindle PW3, configured via /etc/pw3utils.conf, independent of KOReader. Feature: no-sleep-while-charging daemon (pw3-nosleepd) - while on USB power it holds preventScreenSaver and disables Wi-Fi power-save so SSH stays up, releasing on unplug; autostarts via upstart. Commands: kpm-rw (run stock KPM with the rootfs auto-remounted read-write then restored; concurrency-safe); kpm-get (patched KPM with the duplicate-install fix for diamond/multi-package installs - shares stock kpm's DB and is interchangeable with it, with the rootfs rw remount handled automatically).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/pw3utils_0.3.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/pw3utils_0.3.1_kindlepw2.kpkg",
           "version": [
             0,
             3,
-            0
+            1
           ],
           "dependencies": [],
           "supported_platforms": [
