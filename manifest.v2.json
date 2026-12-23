@@ -7,14 +7,14 @@
     "kindleware": {
       "name": "Kindleware (default suite)",
       "author": "Kris (cross-built)",
-      "description": "Installs the default Kindleware suite in one step: the pw3utils base layer plus the core CLI tools (coreutils, nano, mc). Their shared libraries are pulled in automatically. Everything else in the repo stays opt-in - e.g. the Free Pascal SDK (`kpm-get install fpc`).",
+      "description": "Installs the default Kindleware suite in one step: the pw3utils base layer plus the core CLI tools (coreutils, nano, mc) and archive/compression tools (xz, bzip2, zstd, zip/unzip). Their shared libraries are pulled in automatically. Ships `kindleware-update`, which brings the whole suite to the newest versions in one command. Everything else in the repo stays opt-in - e.g. the Free Pascal SDK (`kpm-get install fpc`).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kindleware_0.1.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kindleware_0.1.1_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            0
+            1
           ],
           "dependencies": [
             {
@@ -58,6 +58,19 @@
             },
             {
               "id": "mc",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "archive-tools",
               "min": [
                 0,
                 0,
@@ -186,6 +199,25 @@
               ]
             }
           ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "archive-tools": {
+      "name": "Archive & compression tools",
+      "author": "Kris (cross-built)",
+      "description": "Static command-line archivers/compressors so Midnight Commander's archive panel (F5 extract / Enter to browse) and the shell work with the common formats the device's BusyBox lacks: xz/unxz/xzcat (.xz, .tar.xz), bzip2/bunzip2/bzcat (.bz2, .tar.bz2), zstd/unzstd/zstdcat (.zst, .tar.zst), and unzip/zip (.zip). Self-contained musl-static binaries in /mnt/us/bin (no shared-lib or kernel dependencies). gzip/tar are already provided by BusyBox. The 7z format is not yet included.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/archive-tools_0.1.0_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            0
+          ],
+          "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
           ]
