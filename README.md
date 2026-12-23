@@ -13,7 +13,8 @@ packages in the repository are opt-in extras you install by name.
 
 `kpm-get install kindleware` installs the default suite in one step:
 
-- **pw3utils** - the bootstrap layer; ships `kpm-get` and `kpm-rw`
+- **pw3utils** - the bootstrap layer; ships `kpm-get`, `kpm-rw` and the
+  `pw3-nosleepd` daemon
 - **coreutils** - GNU core utilities, including a Unicode-aware `ls`
 - **nano** - a friendly terminal text editor
 - **mc** - Midnight Commander, a two-pane file manager, with archive browse and
@@ -50,7 +51,7 @@ else in the repository stays opt-in; see [Extras](#extras).
 | Package | Version | What it is |
 |---|---|---|
 | kindleware | 0.1.1 | Meta-package for the default suite (pw3utils, coreutils, nano, mc, archive-tools); ships `kindleware-update` |
-| pw3utils | 0.3.1 | Bootstrap layer; ships `kpm-get` and `kpm-rw` |
+| pw3utils | 0.4.0 | Bootstrap layer; ships `kpm-get`, `kpm-rw` and `pw3-nosleepd` |
 | coreutils | 9.5.0 | GNU core utilities, static ARM build |
 | nano | 7.2.0 | GNU nano text editor, static ARM build |
 | mc | 4.8.31 | GNU Midnight Commander (mc + mcedit) |
@@ -87,6 +88,13 @@ Point the package manager at a channel's manifest URL:
 
 - stable: `https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/manifest.v2.json`
 - edge: `https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/manifest.v2.json`
+
+If you already run pw3utils 0.4.0 or newer, `kpm-get` ships with Kindleware Labs
+pre-added, so you can skip the add-repo step and go straight to `update`.
+`kpm-get` layers this repository on top of its shared list in memory, for its
+own use only; it is never written into stock KPM's configuration, so
+`kpm list-repo` stays as you left it. The pre-added channel is stable. Stock KPM
+does not see the overlay, so the stock KPM steps below still need add-repo.
 
 ### With kpm-get
 
@@ -129,6 +137,24 @@ that window for a single command and closes it again, so you do not have to
 remount by hand or risk leaving the filesystem writable. `kpm-get` opens the
 same window automatically for installs that need it.
 
+## Staying awake on power (pw3-nosleepd)
+
+pw3utils also ships `pw3-nosleepd`, a small daemon aimed at one annoyance: the
+device dropping its Wi-Fi and going to sleep while you are working on it over
+SSH. While the device is on USB power, or while its battery is at or above a
+floor you set, the daemon holds the screensaver off and turns Wi-Fi power-save
+off so the connection stays up. When the device is off power and the battery has
+fallen below the floor, it stops holding and lets normal power saving resume. It
+reads the power state two ways for a dependable answer: the charging flag, and
+the charger's `online` flag, because a topped-up battery reports that it is not
+charging while still plugged in.
+
+The default floor is 90 percent, the top tenth of charge. Settings live in
+`/etc/pw3utils.conf`, which you can edit over SSH, and the daemon re-reads them
+on each poll, so a change takes effect without a restart. It keeps a fixed-size
+state record rather than an ever-growing log: `pw3-nosleep status` shows the
+latest hold or release and when it changed.
+
 ## Why kpm-get, and when to use stock KPM
 
 `kpm-get` is worth using even if its changes never land in upstream KPM. It
@@ -153,21 +179,26 @@ ships these fixes and behaviours today, with more planned:
   harmless in ordinary installs, but it becomes dangerous when a package
   upgrades its own running installer, because the old files are gone before the
   new ones are in place. The most visible case is pw3utils, which ships the
-  `kpm-get` binary: a self-upgrade run through `kpm-get` would remove the
-  running `kpm-get` midway. Today `kpm-get` closes the dangerous case with a
-  guard (the first tier): it detects a self-upgrade before touching anything and
-  refuses `kpm-get install pw3utils` and a bare `kpm-get upgrade`, pointing you
-  to stock `kpm` or `kindleware-update`. On the roadmap it closes the gap at the
-  source with an atomic temp-and-rename install, which we also intend to propose
-  upstream, plus automatic delegation of a self-package to stock `kpm` (the
-  `apt`-to-`dpkg` pattern) so the exception disappears from view.
+  `kpm-get` binary: a self-upgrade driven by `kpm-get` alone would remove the
+  running `kpm-get` midway. Since 0.4.0 `kpm-get` closes that case automatically
+  (the first tier): when an install or upgrade would touch pw3utils, `kpm-get`
+  hands that one package to stock `kpm` to carry out, the same `apt`-to-`dpkg`
+  split, so `kpm-get` never deletes its own files from under itself. If stock
+  `kpm` is not present, it declines that one step and leaves pw3utils as it is
+  rather than risk a half-replaced installer. This does mean stock KPM is for now
+  a dependency of the safe path. The step still on the roadmap is to close the
+  gap at the source with an atomic temp-and-rename install in the fork, which
+  would let the fork replace itself with no stock KPM involved; we intend to
+  propose that atomic install upstream as well.
 
-For now that leaves one case where you reach for stock `kpm`: **upgrade pw3utils
-itself with `kpm`, not `kpm-get`** (the planned auto-delegation is meant to
-remove even this step).
+In practice you no longer have to remember an exception for pw3utils: run
+`kpm-get install pw3utils` or `kpm-get upgrade` and `kpm-get` passes the pw3utils
+step to stock `kpm` for you. You can still call stock `kpm` directly if you
+prefer, and it must be installed for the delegation to work.
 
 ```
-kpm install pw3utils
+kpm-get install pw3utils   # kpm-get delegates this to stock kpm for you
+kpm install pw3utils       # or call stock kpm directly
 ```
 
 For everything else, `kpm-get` is the tool to use.
@@ -195,9 +226,10 @@ its members to newer versions.
 
 `kindleware-update` handles that. It ships with the `kindleware` meta-package,
 refreshes the package indices, then goes through each suite member and installs
-it if missing or upgrades it to the newest published version. It updates
-pw3utils through stock `kpm` and every other member through `kpm-get`, for the
-reason in the section above, so you do not have to remember the exception.
+it if missing or upgrades it to the newest published version. pw3utils reaches
+stock `kpm` either way (directly or through `kpm-get`'s delegation) and every
+other member goes through `kpm-get`, for the reason in the section above, so you
+do not have to remember the exception.
 
 ```
 kindleware-update        # update the whole default suite
@@ -207,8 +239,8 @@ kindleware-update -h     # help
 ```
 
 To update a single package instead, install it again with `kpm-get install
-<package>` (or stock `kpm install <package>`). The one exception is pw3utils,
-which you upgrade with stock `kpm install pw3utils`, as described above.
+<package>`. This now holds for pw3utils too: `kpm-get` passes it to stock `kpm`
+for you, as described above.
 
 ## Extras
 
