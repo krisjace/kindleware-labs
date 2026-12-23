@@ -132,7 +132,7 @@ same window automatically for installs that need it.
 ## Why kpm-get, and when to use stock KPM
 
 `kpm-get` is worth using even if its changes never land in upstream KPM. It
-ships these fixes and behaviours today:
+ships these fixes and behaviours today, with more planned:
 
 - **Diamond-dependency installs work.** Stock KPM mishandles a transitive
   dependency that two packages both request (a diamond in the dependency
@@ -145,16 +145,25 @@ ships these fixes and behaviours today:
   the read-only root filesystem, `kpm-get` opens the read-write window before
   the operation and restores read-only afterwards, the same thing `kpm-rw` does
   for a single command.
-- **It will not destroy itself upgrading pw3utils.** pw3utils ships the
-  `kpm-get` binary. KPM upgrades a package by uninstalling it and then
-  installing the new version, so upgrading pw3utils through `kpm-get` would
-  delete the running `kpm-get` partway through and leave the install broken.
-  `kpm-get` checks for this before touching anything and refuses
-  `kpm-get install pw3utils` and a bare `kpm-get upgrade`, with a message that
-  tells you to use stock `kpm` (or `kindleware-update`) instead.
+- **Self-modifying installs are handled safely.** `kpm-get` is a front-end
+  over stock KPM, much as `apt` is a front-end over `dpkg`. That raises a
+  general problem any such front-end faces: upgrading a package that contains
+  the running installer itself. The concrete example is pw3utils, which ships
+  the `kpm-get` binary; because KPM upgrades by uninstalling and then
+  reinstalling, a naive self-upgrade would delete the running `kpm-get` midway.
+  `kpm-get` handles this with a tiered model. Today (shipped in 0.3.1) it
+  detects the hazard before touching anything and refuses
+  `kpm-get install pw3utils` and a bare `kpm-get upgrade`, pointing you to stock
+  `kpm` or `kindleware-update`. Planned next: automatic delegation of the
+  self-package to stock `kpm` (the `apt`-to-`dpkg` pattern, which removes the
+  exception from view), and an atomic temp-and-rename swap for safe in-place
+  self-replacement (the atomic-rename work noted below). The wider goal is to
+  bridge the gap between KPM today and `apt`/`dpkg`-grade tooling, through a
+  tiering we started simple and plan to mature.
 
-That last point is the one case where you reach for stock `kpm`: **upgrade
-pw3utils itself with `kpm`, not `kpm-get`.**
+For now that leaves one case where you reach for stock `kpm`: **upgrade pw3utils
+itself with `kpm`, not `kpm-get`** (the planned auto-delegation is meant to
+remove even this step).
 
 ```
 kpm install pw3utils
