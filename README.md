@@ -213,7 +213,15 @@ which you upgrade with stock `kpm install pw3utils`, as described above.
 ## Extras
 
 Everything beyond the five default packages is opt-in. Install any of them by
-name. The main extra today is the Free Pascal toolchain:
+name. The main extra today is the Free Pascal toolchain.
+
+Free Pascal (FPC) is a mature, native-compiling Pascal toolchain; the build
+here is native ARM and runs on the device itself. It is in the suite because
+Pascal is the author's language of choice, and the plan is to write future
+on-device tools, utilities, and native apps in it, including ones that drive
+the e-ink screen. Installing `fpc` also provides InstantFPC, which runs Free
+Pascal source directly from a shebang line, so you can use Pascal as a shell
+scripting language on the device.
 
 - **fpc** - the Free Pascal SDK meta-package; `kpm-get install fpc` installs
   the whole toolchain. Its components can be installed individually for a
