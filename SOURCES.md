@@ -45,6 +45,24 @@ recipe are listed for completeness.
 | libffi | 3.4.6 | MIT-style | https://github.com/libffi/libffi/releases/download/v3.4.6/libffi-3.4.6.tar.gz | `tools/crossbuild/build-mc-stack.sh`, `packages/libffi/` |
 | zlib | 1.3.1 | Zlib | https://zlib.net/fossils/zlib-1.3.1.tar.gz | `tools/crossbuild/build-mc-stack.sh`, `packages/zlib/` |
 
+## archive-tools (bundled upstreams)
+
+The `archive-tools` package (0.1.1) bundles several upstream command-line
+archivers as static binaries. Each keeps its own upstream license; the mapping
+is below. The xz command-line tools are GPL-2.0-or-later, so their corresponding
+source is available at the upstream URL and version listed.
+
+| Component | Version | License | Upstream source |
+|---|---|---|---|
+| xz / liblzma (XZ Utils) | 5.4.6 | 0BSD / public-domain (liblzma core); GPL-2.0-or-later (xz, unxz, xzcat tools) | https://github.com/tukaani-project/xz/releases/download/v5.4.6/xz-5.4.6.tar.xz |
+| bzip2 | 1.0.8 | bzip2 license (BSD-style) | https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz |
+| zstd | 1.5.6 | BSD-3-Clause or GPL-2.0 (dual-licensed) | https://github.com/facebook/zstd/releases/download/v1.5.6/zstd-1.5.6.tar.gz |
+| unzip (Info-ZIP) | 6.0 | Info-ZIP license (BSD-style) | https://downloads.sourceforge.net/infozip/unzip60.tar.gz |
+| zip (Info-ZIP) | 3.0 | Info-ZIP license (BSD-style) | https://downloads.sourceforge.net/infozip/zip30.tar.gz |
+
+Build recipe and packaging: `tools/crossbuild/build-archive-tools.sh`,
+`packages/archive-tools/`.
+
 ## Our own code
 
 | Package | License | Source |

@@ -13,28 +13,48 @@ packages in the repository are opt-in extras you install by name.
 
 `kpm-get install kindleware` installs the default suite in one step:
 
-- **pw3utils** - the device add-on layer (includes `kpm-rw` and `kpm-get`)
-- **coreutils** - GNU core utilities (`ls`, `cp`, `mv`, `cat`, and the rest)
-- **nano** - the nano text editor
-- **mc** - Midnight Commander (file manager and editor)
+- **pw3utils** - the bootstrap layer; ships `kpm-get` and `kpm-rw`
+- **coreutils** - GNU core utilities, including a Unicode-aware `ls`
+- **nano** - a friendly terminal text editor
+- **mc** - Midnight Commander, a two-pane file manager, with archive browse and
+  extract
+- **archive-tools** - `xz`, `bzip2`, `zstd`, `zip` and `unzip` on the command
+  line
 
-The shared libraries those tools need are pulled in automatically. Everything
-else stays opt-in. The Free Pascal toolchain, for example, is a separate
-install:
+The shared libraries these tools need are pulled in automatically. Everything
+else in the repository stays opt-in; see [Extras](#extras).
 
-```
-kpm-get install fpc
-```
+## Why each default package
+
+- **pw3utils** comes first. It is the bootstrap package: it ships `kpm-get`
+  (our installer, described below), `kpm-rw` (a helper that makes the read-only
+  root filesystem writable for one operation and then restores it), and device
+  utilities the rest of the suite relies on. Everything else is pulled in
+  through `kpm-get`, so pw3utils has to be in place before anything else.
+- **coreutils** gives you the GNU core utilities. The stock device ships
+  BusyBox applets, which are minimal. GNU coreutils adds a Unicode-aware `ls`
+  that renders CJK filenames, plus full-featured `cp`, `mv`, `du`, `sort` and
+  the rest.
+- **nano** is an approachable text editor. The stock firmware has no comfortable
+  editor for use over SSH, and nano fills that gap.
+- **mc** is Midnight Commander, a two-pane file manager and text editor you
+  drive over SSH. With archive-tools present, its archive panel can browse and
+  extract `.zip`, `.tar.xz`, `.tar.bz2` and more.
+- **archive-tools** provides the compressors and decompressors BusyBox leaves
+  out: `xz`, `bzip2`, `zstd`, and Info-ZIP's `zip` and `unzip`. They are useful
+  on the command line on their own, and they are what lets mc browse and extract
+  archive files.
 
 ## Packages
 
 | Package | Version | What it is |
 |---|---|---|
-| kindleware | 0.1.0 | Meta-package for the default suite (pw3utils, coreutils, nano, mc) |
-| pw3utils | 0.3.0 | Device add-on layer; ships `kpm-rw` and `kpm-get` |
+| kindleware | 0.1.1 | Meta-package for the default suite (pw3utils, coreutils, nano, mc, archive-tools); ships `kindleware-update` |
+| pw3utils | 0.3.1 | Bootstrap layer; ships `kpm-get` and `kpm-rw` |
 | coreutils | 9.5.0 | GNU core utilities, static ARM build |
 | nano | 7.2.0 | GNU nano text editor, static ARM build |
 | mc | 4.8.31 | GNU Midnight Commander (mc + mcedit) |
+| archive-tools | 0.1.1 | Static `xz`, `bzip2`, `zstd`, `zip`, `unzip` |
 | binutils | 2.41.0 | GNU binutils running on-device (ld, as, ar, nm, ...) |
 | fpc | 3.2.4 | Free Pascal SDK meta-package (compiler + units) |
 | fp-compiler | 3.2.2 | Free Pascal compiler, native ARM |
@@ -58,8 +78,8 @@ The repository serves two channels, each from its own branch:
 - **edge**: the test channel, where a package lands before it is promoted to
   stable.
 
-A published version is immutable. Once a version is on a branch it never
-changes; a new build always gets a new version number.
+A published version is fixed. Once a version is on a branch it never changes; a
+new build always gets a new version number.
 
 ## Adding the repository
 
@@ -91,27 +111,99 @@ If `add-repo` behaves differently in your build, the mechanism is the same: add
 the manifest URL above as a repository, run `update`, then install by package
 name. Confirm the command on-device if you are unsure.
 
-## Upgrading
+## kpm-get and kpm-rw
 
-Upgrade a normal package by installing it again:
+pw3utils ships two helpers that the rest of the suite uses.
 
-```
-kpm-get install <package>
-```
+**kpm-get** is our build of KPM, the Kindle package manager. It shares the
+stock KPM command set and the same repository list and install database, so the
+two are interchangeable and a repository added with one is visible to the other.
+Use it the way you would use `kpm`: `add-repo`, `update`, `search`, `install`,
+`uninstall`, `upgrade`. What it adds over stock KPM is covered in the next
+section.
 
-(stock `kpm install <package>` works the same way).
+**kpm-rw** runs a command with the root filesystem temporarily mounted
+read-write, then restores it to read-only afterwards. The device keeps its root
+read-only in normal use; some operations need to write there. `kpm-rw` opens
+that window for a single command and closes it again, so you do not have to
+remount by hand or risk leaving the filesystem writable. `kpm-get` opens the
+same window automatically for installs that need it.
 
-There is one exception: **upgrade pw3utils with stock `kpm`, not `kpm-get`**:
+## Why kpm-get, and when to use stock KPM
+
+`kpm-get` is worth using even if its changes never land in upstream KPM. It
+ships these fixes and behaviours today:
+
+- **Diamond-dependency installs work.** Stock KPM mishandles a transitive
+  dependency that two packages both request (a diamond in the dependency
+  graph) and can try to install it twice. `kpm-get` installs each shared
+  dependency once, so suites with overlapping dependencies install cleanly.
+- **The read-write window is handled for you.** For installs that must write to
+  the read-only root filesystem, `kpm-get` opens the read-write window before
+  the operation and restores read-only afterwards, the same thing `kpm-rw` does
+  for a single command.
+- **It will not destroy itself upgrading pw3utils.** pw3utils ships the
+  `kpm-get` binary. KPM upgrades a package by uninstalling it and then
+  installing the new version, so upgrading pw3utils through `kpm-get` would
+  delete the running `kpm-get` partway through and leave the install broken.
+  `kpm-get` checks for this before touching anything and refuses
+  `kpm-get install pw3utils` and a bare `kpm-get upgrade`, with a message that
+  tells you to use stock `kpm` (or `kindleware-update`) instead.
+
+That last point is the one case where you reach for stock `kpm`: **upgrade
+pw3utils itself with `kpm`, not `kpm-get`.**
 
 ```
 kpm install pw3utils
 ```
 
-pw3utils ships `kpm-get`, and KPM upgrades a package by uninstalling it and
-then installing the new version. If you upgrade pw3utils with `kpm-get`, it
-deletes its own `kpm-get` binary partway through and the upgrade cannot finish.
-From version 0.3.1, `kpm-get` guards against this: it refuses to upgrade
-pw3utils and tells you to use stock `kpm` instead.
+For everything else, `kpm-get` is the tool to use.
+
+## Keeping the suite up to date
+
+The `kindleware` meta-package installs the default suite, but it cannot keep it
+current on its own. KPM pins each installed dependency to the version it
+resolved at install time and does not pass upgrades from a meta-package down to
+its members. Reinstalling or bumping the `kindleware` meta alone will not move
+its members to newer versions.
+
+`kindleware-update` handles that. It ships with the `kindleware` meta-package,
+refreshes the package indices, then goes through each suite member and installs
+it if missing or upgrades it to the newest published version. It updates
+pw3utils through stock `kpm` and every other member through `kpm-get`, for the
+reason in the section above, so you do not have to remember the exception.
+
+```
+kindleware-update        # update the whole default suite
+kindleware-update -n     # dry run: show what would change, change nothing
+kindleware-update -y     # unattended: no prompts
+kindleware-update -h     # help
+```
+
+To update a single package instead, install it again with `kpm-get install
+<package>` (or stock `kpm install <package>`). The one exception is pw3utils,
+which you upgrade with stock `kpm install pw3utils`, as described above.
+
+## Extras
+
+Everything beyond the five default packages is opt-in. Install any of them by
+name. The main extra today is the Free Pascal toolchain:
+
+- **fpc** - the Free Pascal SDK meta-package. `kpm-get install fpc` pulls in the
+  compiler, the unit library, and the on-device linker.
+- **fp-compiler**, **fp-units**, **fpc-source** - the individual pieces, if you
+  want a smaller install than the full `fpc` meta.
+- **binutils** - GNU binutils built to run on the device (ld, as, ar, nm and
+  friends). It is the linker Free Pascal needs on-device, and it is useful on
+  its own.
+
+```
+kpm-get install fpc
+```
+
+The shared libraries in the package table (musl, ncurses, glib2, pcre2, libffi,
+zlib) are installed automatically as dependencies of the packages that use
+them. You do not normally install them directly.
 
 ## Licensing
 

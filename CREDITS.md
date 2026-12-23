@@ -21,7 +21,8 @@ Hackerdude, makes Kindle jailbreaking and package management possible.
 Kindleware packages are builds of established free-software projects. Each one
 keeps its upstream license and authors. See SOURCES.md for the full per-package
 mapping. The projects are: GNU coreutils, GNU nano, GNU Midnight Commander,
-GNU binutils, Free Pascal, GLib, ncurses, musl libc, PCRE2, libffi, and zlib.
+GNU binutils, Free Pascal, GLib, ncurses, musl libc, PCRE2, libffi, zlib, XZ
+Utils, bzip2, Zstandard, and Info-ZIP (zip and unzip).
 
 ## This project
 
