@@ -220,7 +220,7 @@ Pascal toolchain; the build here is native ARM and runs on the device itself.
 It is in the suite because Pascal is the [author](https://github.com/krisjace)'s
 language of choice, and the plan is to write future
 on-device tools, utilities, and native apps in it, including ones that drive
-the e-ink screen. Installing `fpc` also provides InstantFPC, which runs Free
+the e-ink screen. Installing `fpc` also provides [InstantFPC](https://wiki.freepascal.org/InstantFPC), which runs Free
 Pascal source directly from a shebang line, so you can use Pascal as a shell
 scripting language on the device.
 
