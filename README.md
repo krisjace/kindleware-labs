@@ -145,21 +145,22 @@ ships these fixes and behaviours today, with more planned:
   the read-only root filesystem, `kpm-get` opens the read-write window before
   the operation and restores read-only afterwards, the same thing `kpm-rw` does
   for a single command.
-- **Self-modifying installs are handled safely.** `kpm-get` is a front-end
-  over stock KPM, much as `apt` is a front-end over `dpkg`. That raises a
-  general problem any such front-end faces: upgrading a package that contains
-  the running installer itself. The concrete example is pw3utils, which ships
-  the `kpm-get` binary; because KPM upgrades by uninstalling and then
-  reinstalling, a naive self-upgrade would delete the running `kpm-get` midway.
-  `kpm-get` handles this with a tiered model. Today (shipped in 0.3.1) it
-  detects the hazard before touching anything and refuses
-  `kpm-get install pw3utils` and a bare `kpm-get upgrade`, pointing you to stock
-  `kpm` or `kindleware-update`. Planned next: automatic delegation of the
-  self-package to stock `kpm` (the `apt`-to-`dpkg` pattern, which removes the
-  exception from view), and an atomic temp-and-rename swap for safe in-place
-  self-replacement (the atomic-rename work noted below). The wider goal is to
-  bridge the gap between KPM today and `apt`/`dpkg`-grade tooling, through a
-  tiering we started simple and plan to mature.
+- **Self-upgrades are handled safely, and the upstream gap behind them is
+  being closed.** `kpm-get` is a front-end that drives stock KPM, much as `apt`
+  drives `dpkg`. Stock KPM installs files non-atomically: it removes the old
+  files and then recreates them, rather than writing to a temporary name and
+  renaming into place the way `apt` and `dpkg` have done for years. That gap is
+  harmless in ordinary installs, but it becomes dangerous when a package
+  upgrades its own running installer, because the old files are gone before the
+  new ones are in place. The most visible case is pw3utils, which ships the
+  `kpm-get` binary: a self-upgrade run through `kpm-get` would remove the
+  running `kpm-get` midway. Today `kpm-get` closes the dangerous case with a
+  guard (the first tier): it detects a self-upgrade before touching anything and
+  refuses `kpm-get install pw3utils` and a bare `kpm-get upgrade`, pointing you
+  to stock `kpm` or `kindleware-update`. On the roadmap it closes the gap at the
+  source with an atomic temp-and-rename install, which we also intend to propose
+  upstream, plus automatic delegation of a self-package to stock `kpm` (the
+  `apt`-to-`dpkg` pattern) so the exception disappears from view.
 
 For now that leaves one case where you reach for stock `kpm`: **upgrade pw3utils
 itself with `kpm`, not `kpm-get`** (the planned auto-delegation is meant to
@@ -214,13 +215,16 @@ which you upgrade with stock `kpm install pw3utils`, as described above.
 Everything beyond the five default packages is opt-in. Install any of them by
 name. The main extra today is the Free Pascal toolchain:
 
-- **fpc** - the Free Pascal SDK meta-package. `kpm-get install fpc` pulls in the
-  compiler, the unit library, and the on-device linker.
-- **fp-compiler**, **fp-units**, **fpc-source** - the individual pieces, if you
-  want a smaller install than the full `fpc` meta.
-- **binutils** - GNU binutils built to run on the device (ld, as, ar, nm and
-  friends). It is the linker Free Pascal needs on-device, and it is useful on
-  its own.
+- **fpc** - the Free Pascal SDK meta-package; `kpm-get install fpc` installs
+  the whole toolchain. Its components can be installed individually for a
+  smaller footprint:
+  - **fp-compiler** - the Free Pascal compiler
+  - **fp-units** - the unit library (full FCL and packages)
+  - **fpc-source** - the RTL and package sources
+- **binutils** - GNU binutils on-device (ld, as, ar, nm and friends). Free
+  Pascal needs it as its linker, but it is general-purpose and useful on its
+  own (for example with GCC, GDB or other toolchains), so it is its own package
+  rather than part of the FPC tree.
 
 ```
 kpm-get install fpc
