@@ -92,14 +92,14 @@
     "pw3utils": {
       "name": "pw3utils",
       "author": "Kris",
-      "description": "Evolving OS-level add-on layer for the Kindle PW3, configured via /etc/pw3utils.conf, independent of KOReader. Feature: no-sleep-while-charging daemon (pw3-nosleepd) - while on USB power it holds preventScreenSaver and disables Wi-Fi power-save so SSH stays up, releasing on unplug; autostarts via upstart. Commands: kpm-rw (run stock KPM with the rootfs auto-remounted read-write then restored; concurrency-safe); kpm-get (patched KPM with the duplicate-install fix for diamond/multi-package installs - shares stock kpm's DB and is interchangeable with it, with the rootfs rw remount handled automatically).",
+      "description": "Evolving OS-level add-on layer for the Kindle PW3, configured via /etc/pw3utils.conf, independent of KOReader. Ships kpm-get, a patched KPM that shares stock kpm's database and adds the duplicate-dependency install fix for diamond/multi-package installs, with the rootfs read-write remount handled automatically; the Kindleware Labs repo comes pre-added as a kpm-get overlay (layered in memory, so stock kpm's own repo list stays untouched). Also provides kpm-rw (run stock KPM with the rootfs auto-remounted read-write then restored, concurrency-safe) and a safe self-upgrade path that delegates the pw3utils package to stock kpm so kpm-get never removes its own libraries mid-run. Includes pw3-nosleepd: while on USB power, or while the battery is at or above a configurable floor (90% by default), it holds preventScreenSaver and turns off Wi-Fi power-save so SSH stays responsive, releasing when neither condition holds; it keeps a small bounded state record rather than an ever-growing log. Autostarts via upstart.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/pw3utils_0.3.1_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/pw3utils_0.4.0_kindlepw2.kpkg",
           "version": [
             0,
-            3,
-            1
+            4,
+            0
           ],
           "dependencies": [],
           "supported_platforms": [
@@ -319,7 +319,7 @@
     "fp-compiler": {
       "name": "Free Pascal compiler (native ARM)",
       "author": "Kris (cross-built)",
-      "description": "Free Pascal 3.2.2 running natively on the PW3 (arm soft-float): the ppcarm compiler, the fpc driver, instantfpc, ppumove, plus the RTL and a core set of FCL units (fcl-base, fcl-process, fcl-json, fcl-xml, regexpr, generics...). A lightweight but fully usable compiler \u2014 enough for most Pascal and for InstantFPC scripts. Compiled programs are fully static (FPC's own startup + raw syscalls), needing no libc. Depends on binutils for the on-device linker. Install fp-units on top for the complete unit library, or just install the fpc meta-package for everything.",
+      "description": "Free Pascal 3.2.2 running natively on the PW3 (arm soft-float): the ppcarm compiler, the fpc driver, instantfpc, ppumove, plus the RTL and a core set of FCL units (fcl-base, fcl-process, fcl-json, fcl-xml, regexpr, generics...). A lightweight but fully usable compiler — enough for most Pascal and for InstantFPC scripts. Compiled programs are fully static (FPC's own startup + raw syscalls), needing no libc. Depends on binutils for the on-device linker. Install fp-units on top for the complete unit library, or just install the fpc meta-package for everything.",
       "artifacts": [
         {
           "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/fp-compiler_3.2.2_kindlepw2.kpkg",
