@@ -91,6 +91,28 @@ If `add-repo` behaves differently in your build, the mechanism is the same: add
 the manifest URL above as a repository, run `update`, then install by package
 name. Confirm the command on-device if you are unsure.
 
+## Upgrading
+
+Upgrade a normal package by installing it again:
+
+```
+kpm-get install <package>
+```
+
+(stock `kpm install <package>` works the same way).
+
+There is one exception: **upgrade pw3utils with stock `kpm`, not `kpm-get`**:
+
+```
+kpm install pw3utils
+```
+
+pw3utils ships `kpm-get`, and KPM upgrades a package by uninstalling it and
+then installing the new version. If you upgrade pw3utils with `kpm-get`, it
+deletes its own `kpm-get` binary partway through and the upgrade cannot finish.
+From version 0.3.1, `kpm-get` guards against this: it refuses to upgrade
+pw3utils and tells you to use stock `kpm` instead.
+
 ## Licensing
 
 Kindleware's own code (the pw3utils scripts, the packaging, and the
