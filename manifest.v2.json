@@ -208,14 +208,14 @@
     "archive-tools": {
       "name": "Archive & compression tools",
       "author": "Kris (cross-built)",
-      "description": "Static command-line archivers/compressors so Midnight Commander's archive panel (F5 extract / Enter to browse) and the shell work with the common formats the device's BusyBox lacks: xz/unxz/xzcat (.xz, .tar.xz), bzip2/bunzip2/bzcat (.bz2, .tar.bz2), zstd/unzstd/zstdcat (.zst, .tar.zst), and unzip/zip (.zip). Self-contained musl-static binaries in /mnt/us/bin (no shared-lib or kernel dependencies). gzip/tar are already provided by BusyBox. The 7z format is not yet included.",
+      "description": "Static command-line archivers/compressors so Midnight Commander's archive panel (F5 extract / Enter to browse) and the shell work with the common formats the device's BusyBox lacks: xz/unxz/xzcat (.xz, .tar.xz), bzip2/bunzip2/bzcat (.bz2, .tar.bz2), zstd/unzstd/zstdcat (.zst, .tar.zst), and unzip/zip (.zip). Self-contained musl-static binaries in /mnt/us/bin, also exposed as /usr/bin symlinks so mc's zip VFS (which calls /usr/bin/zip and /usr/bin/unzip) uses them. No shared-lib or kernel dependencies. gzip/tar are already provided by BusyBox. The 7z format is not yet included.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/archive-tools_0.1.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/archive-tools_0.1.1_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            0
+            1
           ],
           "dependencies": [],
           "supported_platforms": [
