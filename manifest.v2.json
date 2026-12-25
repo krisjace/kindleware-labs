@@ -677,19 +677,19 @@
       "description": "Extras-tier (opt-in, OFF by default), drive-safe reboot/shutdown observability for Kindleware. A kwctl 'observe' subsystem plus two upstart one-shots that leave ZERO resident footprint (no poller, no daemon) and NEVER intervene on the reboot path (observe-only MVP). C1 shutdown-hook breadcrumb: on 'starting shutdown' it snapshots a bounded ring (N=5, each size-capped) under /var/local - ISO timestamp + uptime, a 200-line tail of /var/log/messages, ps, initctl list, device mode/registration flags (C5, read-only values only) and meminfo - every byte passed through a privacy redaction filter (device serial / MAC / Amazon account id / email scrubbed) and the whole capture is hard wall-clock-capped so it can never wedge the orderly teardown. C2 boot-reason/interval trend: an early-boot one-shot reads the previous cycle's breadcrumb, computes uptime-at-reboot + inter-reboot interval, appends ONE bounded line to a bounded trend ring and classifies regular-timer (~1857s +/- tolerance) vs off-cadence bounce. Control plane: 'kwctl observe enable|disable|status|report|probe-pstore'. The 'drivesafe' suffix is the residency-class marker: it is a non-core package that must still survive USB drive mode, so the handler + upstart jobs reside on the ext3 rootfs (/usr/local/kindleware) and all arming state + evidence on /var/local (ext3); the package WRITES ONLY to /var/local, never /var/log (tmpfs/RAM). The ONLY thing on the FAT /mnt/us is the man page (a losable doc). Fully reversible: uninstall returns the device to exact pre-component stock with zero residue. probe-pstore is a READ-ONLY feasibility check (no enablement). Depends on kwctl (the control plane).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-observability-kit-drivesafe_0.1.2_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-observability-kit-drivesafe_0.1.3_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            2
+            3
           ],
           "dependencies": [
             {
               "id": "kwctl",
               "min": [
                 0,
-                7,
-                0
+                6,
+                4
               ],
               "max": [
                 9999,
