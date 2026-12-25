@@ -6,19 +6,45 @@
   "packages": {
     "kindleware": {
       "name": "Kindleware (default suite)",
-      "author": "Kris (cross-built)",
-      "description": "Installs the default Kindleware suite in one step: the pw3utils base layer plus the core CLI tools (coreutils, nano, mc) and archive/compression tools (xz, bzip2, zstd, zip/unzip). Their shared libraries are pulled in automatically. Ships `kindleware-update`, which brings the whole suite to the newest versions in one command. Everything else in the repo stays opt-in - e.g. the Free Pascal SDK (`kpm-get install fpc`).",
+      "author": "Kris Jacewicz",
+      "description": "Installs the default Kindleware suite in one step: the pw3utils base layer plus the core CLI tools (coreutils, nano, mc) and archive/compression tools (xz, bzip2, zstd, zip/unzip). Their shared libraries are pulled in automatically. Ships `kindleware-update`, which brings the whole suite to the newest versions in one command. Also applies a device-wide shell-env customization on install/update - resolvable `man` pages (MANPATH), our tools on PATH, and color for ls/grep plus a colored prompt - so a login shell feels like a modern Linux shell with no manual setup. Pulls in the modern ncurses CLI tools (ncurses-tools: tput/clear/reset/...) and points TERMINFO_DIRS at our 32-bit terminfo DB so `clear`/`tput` resolve xterm-256color instead of failing against the stock 2006 ncurses tools. Everything else in the repo stays opt-in - e.g. the Free Pascal SDK (`kpm-get install fpc`). Pulls in mandoc so `man <tool>` actually renders (the stock device has no nroff/tbl/groff), and lsb_release so the platform reports a Kindleware identity (/etc/kindleware-release + /etc/kindleware-os-release). Rebrands the SSH login banner (a concise Kindleware intro that carries the rootfs read-only / `mntroot rw` notice forward) and, via kwctl, gives the login shell a persistent, switchable color theme (`kwctl theme set <name>`) - pastel dark schemes with a readable path color. Also brings a real login shell - GNU bash (static) as the default new-user shell - and a sudo-capability (doas, setuid on the rootfs), the prerequisites for humane multi-user management (`kpm-get install userctl`). Bundles CJK + emoji fonts (font-noto-cjk-tc = Noto Sans TC for Traditional Chinese / CJK, font-noto-emoji = monochrome Noto Emoji) into /mnt/us/fonts and owns the base fontconfig config, so Chinese and emoji render with no tofu on-device today and through the future native e-ink text stack.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kindleware_0.1.1_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kindleware_0.2.0_kindlepw2.kpkg",
           "version": [
             0,
-            1,
-            1
+            2,
+            0
           ],
           "dependencies": [
             {
               "id": "pw3utils",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "bash",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "doas",
               "min": [
                 0,
                 0,
@@ -81,6 +107,123 @@
                 0,
                 0
               ]
+            },
+            {
+              "id": "ncurses-tools",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "mandoc",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "lsb-release",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kwctl",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "dropbear",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "busybox-udhcpd",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kw-ghostd",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "font-noto-cjk-tc",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "font-noto-emoji",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
             }
           ],
           "supported_platforms": [
@@ -91,14 +234,14 @@
     },
     "pw3utils": {
       "name": "pw3utils",
-      "author": "Kris",
-      "description": "Evolving OS-level add-on layer for the Kindle PW3, configured via /etc/pw3utils.conf, independent of KOReader. Ships kpm-get, a patched KPM that shares stock kpm's database and adds the duplicate-dependency install fix for diamond/multi-package installs, with the rootfs read-write remount handled automatically; the Kindleware Labs repo comes pre-added as a kpm-get overlay (layered in memory, so stock kpm's own repo list stays untouched). Also provides kpm-rw (run stock KPM with the rootfs auto-remounted read-write then restored, concurrency-safe) and a safe self-upgrade path that delegates the pw3utils package to stock kpm so kpm-get never removes its own libraries mid-run. Includes pw3-nosleepd: while on USB power, or while the battery is at or above a configurable floor (90% by default), it holds preventScreenSaver and turns off Wi-Fi power-save so SSH stays responsive, releasing when neither condition holds; it keeps a small bounded state record rather than an ever-growing log. Autostarts via upstart.",
+      "author": "Kris Jacewicz",
+      "description": "Evolving OS-level add-on layer for the Kindle PW3, configured via /etc/pw3utils.conf, independent of KOReader. Feature: power-aware suspend-inhibitor daemon (pw3-nosleepd) - holds the device awake (preventScreenSaver + Wi-Fi power-save off) while on external power OR while battery% is above NOSLEEP_BATTERY_FLOOR (default 50), and allows normal suspend once off-cable and at/below the floor so on-device work isn't cut off yet the charge is preserved; fails safe to allowing-suspend if power state can't be read; autostarts via upstart. Commands: kpm-rw (run stock KPM with the rootfs auto-remounted read-write then restored; concurrency-safe); kpm-get (patched KPM with the duplicate-install fix for diamond/multi-package installs - ships the Kindleware Labs repo pre-added as a kpm-get-only overlay that never alters stock kpm's config, shares stock kpm's install DB, handles the rootfs rw remount automatically, and safely self-upgrades by delegating the pw3utils package to stock kpm).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/pw3utils_0.4.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/pw3utils_0.5.0_kindlepw2.kpkg",
           "version": [
             0,
-            4,
+            5,
             0
           ],
           "dependencies": [],
@@ -110,15 +253,15 @@
     },
     "coreutils": {
       "name": "GNU coreutils",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "GNU coreutils 9.5 - static ARM soft-float multi-call binary (ls, cp, mv, cat, du, df, sort, ...). UTF-8 aware; its ls renders CJK filenames. Installs into /mnt/us/bin (does not replace the system busybox tools).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/coreutils_9.5.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/coreutils_9.5.1_kindlepw2.kpkg",
           "version": [
             9,
             5,
-            0
+            1
           ],
           "dependencies": [],
           "supported_platforms": [
@@ -129,17 +272,31 @@
     },
     "nano": {
       "name": "GNU nano",
-      "author": "Kris (cross-built)",
-      "description": "GNU nano 7.2 text editor - fully static ARM soft-float build for SSH/terminal use. Installs to /mnt/us/bin/nano.",
+      "author": "Kris Jacewicz",
+      "description": "GNU nano 7.2 text editor - fully static ARM soft-float build for SSH/terminal use. Installs to /mnt/us/bin/nano. Reads the shared terminfo DB (the `terminfo` package) at /mnt/us/share/terminfo so TERM entries like xterm-256color resolve.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/nano_7.2.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/nano_7.2.1_kindlepw2.kpkg",
           "version": [
             7,
             2,
-            0
+            1
           ],
-          "dependencies": [],
+          "dependencies": [
+            {
+              "id": "terminfo",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
           "supported_platforms": [
             "kindlepw2"
           ]
@@ -148,15 +305,15 @@
     },
     "mc": {
       "name": "Midnight Commander",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "GNU Midnight Commander 4.8.31 (mc + mcedit) for the PW3, musl/arm, dynamically linked against the glib2 and ncurses packages. Full-screen file manager and text editor over SSH, with charset support for CJK filenames.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/mc_4.8.31_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/mc_4.8.32_kindlepw2.kpkg",
           "version": [
             4,
             8,
-            31
+            32
           ],
           "dependencies": [
             {
@@ -207,15 +364,15 @@
     },
     "archive-tools": {
       "name": "Archive & compression tools",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "Static command-line archivers/compressors so Midnight Commander's archive panel (F5 extract / Enter to browse) and the shell work with the common formats the device's BusyBox lacks: xz/unxz/xzcat (.xz, .tar.xz), bzip2/bunzip2/bzcat (.bz2, .tar.bz2), zstd/unzstd/zstdcat (.zst, .tar.zst), and unzip/zip (.zip). Self-contained musl-static binaries in /mnt/us/bin, also exposed as /usr/bin symlinks so mc's zip VFS (which calls /usr/bin/zip and /usr/bin/unzip) uses them. No shared-lib or kernel dependencies. gzip/tar are already provided by BusyBox. The 7z format is not yet included.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/archive-tools_0.1.1_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/archive-tools_0.1.2_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            1
+            2
           ],
           "dependencies": [],
           "supported_platforms": [
@@ -417,15 +574,15 @@
     },
     "musl": {
       "name": "musl libc runtime",
-      "author": "Kris (cross-built)",
-      "description": "musl libc shared runtime + dynamic loader for the PW3 (arm soft-float). Base dependency for dynamically-linked packages: installs libc.so to /mnt/us/lib, links /lib/ld-musl-arm.so.1, and sets /etc/ld-musl-arm.path so musl binaries find shared libs in /mnt/us/lib. Does not touch the system glibc.",
+      "author": "Kris Jacewicz",
+      "description": "musl libc shared runtime + dynamic loader for the PW3 (arm soft-float). Base dependency for dynamically-linked packages: installs libc.so to /mnt/us/lib, links /lib/ld-musl-arm.so.1, and sets /etc/ld-musl-arm.path so musl binaries find shared libs in /mnt/us/lib. Also ships the companion compiler-runtime lib libatomic.so.1 (needed by musl-linked binaries built with this toolchain, e.g. OpenSSL on ARMv7 soft-float). Does not touch the system glibc.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/musl_1.2.2_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/musl_1.2.4_kindlepw2.kpkg",
           "version": [
             1,
             2,
-            2
+            4
           ],
           "dependencies": [],
           "supported_platforms": [
@@ -436,19 +593,32 @@
     },
     "ncurses": {
       "name": "ncursesw (wide-char terminal)",
-      "author": "Kris (cross-built)",
-      "description": "ncurses wide-char shared library (libncursesw, self-contained incl. terminfo code) for the PW3, musl/arm. Reusable TUI dependency; uses the on-device terminfo DB.",
+      "author": "Kris Jacewicz",
+      "description": "ncurses wide-char shared library (libncursesw, self-contained incl. terminfo code) for the PW3, musl/arm. Reusable TUI dependency; reads the shared terminfo DB (the `terminfo` package) at /mnt/us/share/terminfo, so every ncurses consumer (mc, ncurses-tools) gets the DB transitively via this lib.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/ncurses_6.4.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/ncurses_6.4.1_kindlepw2.kpkg",
           "version": [
             6,
             4,
-            0
+            1
           ],
           "dependencies": [
             {
               "id": "musl",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "terminfo",
               "min": [
                 0,
                 0,
@@ -469,15 +639,15 @@
     },
     "glib2": {
       "name": "GLib 2 core libraries",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "GLib 2 shared libraries (glib, gmodule, gobject, gio) for the PW3, musl/arm. Reusable dependency for GLib-based apps (mc, and future tools).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/glib2_2.78.4_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/glib2_2.78.5_kindlepw2.kpkg",
           "version": [
             2,
             78,
-            4
+            5
           ],
           "dependencies": [
             {
@@ -541,15 +711,15 @@
     },
     "pcre2": {
       "name": "PCRE2 (8-bit) regex library",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "PCRE2 8-bit shared library for the PW3, musl/arm. Reusable base dependency (glib GRegex, grep-likes, git).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/pcre2_10.44.0_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/pcre2_10.44.1_kindlepw2.kpkg",
           "version": [
             10,
             44,
-            0
+            1
           ],
           "dependencies": [
             {
@@ -574,15 +744,15 @@
     },
     "libffi": {
       "name": "libffi (FFI runtime)",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "libffi shared library for the PW3, musl/arm. Reusable base dependency (used by glib's gobject and any FFI consumer).",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/libffi_3.4.6_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/libffi_3.4.7_kindlepw2.kpkg",
           "version": [
             3,
             4,
-            6
+            7
           ],
           "dependencies": [
             {
@@ -607,15 +777,15 @@
     },
     "zlib": {
       "name": "zlib compression library",
-      "author": "Kris (cross-built)",
+      "author": "Kris Jacewicz",
       "description": "zlib shared library (libz) for the PW3, musl/arm. Reusable base dependency used by glib2/gio and anything doing gzip/deflate.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/zlib_1.3.1_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/zlib_1.3.2_kindlepw2.kpkg",
           "version": [
             1,
             3,
-            1
+            2
           ],
           "dependencies": [
             {
@@ -632,6 +802,301 @@
               ]
             }
           ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "bash": {
+      "name": "bash (GNU Bourne-Again shell)",
+      "author": "Kris Jacewicz",
+      "description": "GNU bash 5.2 for the Kindle PW3, cross-built fully static (static-PIE, musl, soft-float ARM) with bundled readline - it carries its own libc and needs nothing in /mnt/us/lib, so it runs on the stock glibc-2.20 / kernel-3.0.35 with zero runtime dependency. Installs to /mnt/us/bin/bash with /bin/bash + /usr/bin/bash rootfs symlinks and registers itself in /etc/shells, so it is a valid login shell. This is the default shell userctl sets for new users. LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/bash_0.5.3_kindlepw2.kpkg",
+          "version": [
+            0,
+            5,
+            3
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "busybox-udhcpd": {
+      "name": "BusyBox udhcpd (static)",
+      "author": "Kris Jacewicz",
+      "description": "A statically-linked BusyBox (built from the stock defconfig applet set) cross-compiled for the Kindle PW3 (arm-linux-musleabi, soft-float, musl), installed as /mnt/us/bin/busybox-kw. Its purpose is the udhcpd applet: the device-side DHCP server for the USB out-of-band control link (kwctl usbnet / kw-ghostd). With udhcpd running on usb0, a cabled host (Mac/Linux) auto-configures its usb-ethernet interface via DHCP with NO admin/sudo on the host side - the key to a zero-touch, unattended bring-up after a reboot. It also provides udhcpc (useful for the future Linux-host port) and the full BusyBox applet set as a bonus (invoke as `busybox-kw <applet>`), but only udhcpd is resident while the link is up (RAM-first). LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/busybox-udhcpd_0.0.2_kindlepw2.kpkg",
+          "version": [
+            0,
+            0,
+            2
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "doas": {
+      "name": "doas (OpenBSD privilege escalation)",
+      "author": "Kris Jacewicz",
+      "description": "OpenDoas 6.8.2 for the Kindle PW3 - a tiny, simple sudo alternative, cross-built fully static (musl, soft-float ARM, non-PIE) with the built-in shadow/crypt auth backend (no PAM). Members of the 'wheel' group may run commands as root, re-authenticating with their own password. This is the sudo-capability behind `userctl sudo <name> on|off`. CRITICAL: a setuid-root binary CANNOT live on FUSE /mnt/us (nosuid + uid-flattened, recon-confirmed), so this package installs doas SETUID-ROOT onto the ext3 ROOTFS at /usr/local/bin/doas (recon confirmed the rootfs is NOT nosuid). Creates the 'wheel' group and a reference /etc/doas.conf on first install (never clobbering an existing one). LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/doas_0.6.9_kindlepw2.kpkg",
+          "version": [
+            0,
+            6,
+            9
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "dropbear": {
+      "name": "Dropbear SSH (static)",
+      "author": "Kris Jacewicz",
+      "description": "A self-contained, statically-linked Dropbear SSH as a single multi-call binary (dropbearmulti: dropbear server + dropbearkey + dropbearconvert + scp), cross-built for the Kindle PW3 (arm-linux-musleabi, soft-float, musl, ~330 KB, no runtime dependencies). Unlike KOReader's standalone Dropbear, THIS build ships dropbearkey, so a persistent host key can be generated on-device - the prerequisite for a reliable key-only SSH daemon that does not depend on KOReader being installed or running. Installs ROOTFS-FIRST (W-150, rootfs-residency invariant): dropbearmulti + its dropbear/dropbearkey/dropbearconvert applet symlinks live on the ext3 rootfs (/usr/local/kindleware/sbin, on PATH via /usr/bin symlinks) so the SSH lifeline survives a USB drive-mode /mnt/us unmount and host keys can carry real 0600 perms (FAT cannot, and dropbear refuses world-writable keys). A /mnt/us/bin copy with vfat wrapper scripts is kept ONLY as a losable convenience (best-effort, never the crucial path). This is the shared static-musl SSH backend for kw-sshd (:22 login), kw-cable (:2223 over-cable), the rescue sshd, and kwctl usbnet / kw-ghostd - a key-only server. RAM-first: nothing resident until a server instance is started on demand.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/dropbear_0.0.3_kindlepw2.kpkg",
+          "version": [
+            0,
+            0,
+            3
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "font-noto-cjk-tc": {
+      "name": "Noto Sans TC (CJK / Traditional Chinese font)",
+      "author": "Kris Jacewicz",
+      "description": "Traditional-Chinese (and full CJK) glyph coverage for the Kindle PW3 so Chinese text renders with NO tofu - on-device framebuffer/e-ink text today and the native screen stack later. Ships Noto Sans TC (single Regular weight, static), which covers 20k+ codepoints: Traditional Chinese, Latin, and common Unicode symbols (arrows, check marks, stars, CJK punctuation). Installs the TTF into /mnt/us/fonts (the Kindle personal-fonts folder, also read by the book framework and KOReader) and registers a fontconfig conf.d fragment at /mnt/us/etc/fonts/conf.d so the future fontconfig-backed stack resolves CJK as a sans-serif fallback. Folded under the kindleware meta so a suite update makes the glyphs present. SIL Open Font License 1.1 (clean for the MIT/GPL distribution story). LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/font-noto-cjk-tc_0.1.1_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            1
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "font-noto-emoji": {
+      "name": "Noto Emoji (monochrome emoji / symbol font)",
+      "author": "Kris Jacewicz",
+      "description": "Unicode emoji and pictographic symbol coverage for the Kindle PW3 so emoji render as crisp black-and-white glyphs instead of tofu. Ships Noto Emoji (single Regular weight, static, MONOCHROME - the right flavour for a grayscale e-ink panel; the color build would waste space and cannot show color). Covers ~1500 emoji code points. Installs the TTF into /mnt/us/fonts and registers a fontconfig conf.d fragment at /mnt/us/etc/fonts/conf.d so the future fontconfig-backed stack resolves emoji as a fallback after the text font. Folded under the kindleware meta so a suite update makes the glyphs present. SIL Open Font License 1.1. LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/font-noto-emoji_0.1.1_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            1
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "kw-ghostd": {
+      "name": "kw-ghostd (Kindleware ghost daemon)",
+      "author": "Kris Jacewicz",
+      "description": "The Kindleware 'ghost' daemon: a very-low-footprint background service that starts as EARLY as the boot order allows (upstart: started system/lab126/framework) and sleeps near-zero-resident between ticks. It is the reboot-survival backbone for the USB out-of-band control link (W-080): because the USB cable never leaves, the ghost gets the office back in with ZERO user interaction after any reboot, Wi-Fi loss or sshd death. TWO layers, robustness-first: (1) BUILT-IN, PARSE-FREE default rules guarantee the critical path with no dependency on any parser - if the boot-arm flag is set and the cable is present, it brings the usb-ethernet link up (kwctl usbnet on) and heals a dead usbnet sshd; (2) a declarative JSON PLAYBOOK (/mnt/us/kindleware/oob/playbook.json) layered on top, parsed best-effort + fail-safe (a malformed playbook is logged and ignored - the defaults still run), mapping CONDITIONS (boot, cable-present, usbnet-armed/up/down, wifi-up/down, net-down, sshd-dead, simulate:<tok>, file-exists:<path>) to ACTIONS (usbnet-on/off, ssh-on/off, wifi-restart, kwctl:<verb>, run:<vetted-script>, log:<msg>, volumd-suspend/resume, self-update), each rule recurring or oneshot-then-cleared. Two maturity actions: volumd-suspend SIGSTOPs the stock volumd to inhibit auto-USB-mass-storage (KOReader's proven method), crash-safe (SIGCONT on exit AND an unconditional heal at every daemon start, so volumd is never left frozen); self-update is a deploy-without-a-shell escape hatch that fetches a checksum-PINNED, specifically-named recovery .bin from our PUBLIC GitHub repo and applies it via the MRPI path (opt-in: requires SELFUPDATE_URL + SELFUPDATE_SHA256, refuses any unverified blob, throttled). Watchdog-safe (never blocks the system, never touches EPDC). Fully TESTABLE WITHOUT A REBOOT via kw-ghost (validate/test/tick/simulate). Pure POSIX sh, negligible resident footprint. Depends on kwctl (control-plane verbs it invokes), dropbear (the usbnet SSH backend) and busybox-udhcpd (the usbnet DHCP server). LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kw-ghostd_0.1.1_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            1
+          ],
+          "dependencies": [
+            {
+              "id": "kwctl",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "dropbear",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "busybox-udhcpd",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "kwctl": {
+      "name": "kwctl (Kindleware control plane)",
+      "author": "Kris Jacewicz",
+      "description": "ONE systemctl/raspi-config-style control surface for every Kindleware subsystem (firewall, SSH servers, the nosleep daemon, future network/web/hardware toggles). Plugin handlers live under /mnt/us/kwctl/kwctl.d/<id>.sh and self-register by being present. Provides an interactive numbered menu (run 'kwctl' with no args), an aggregate 'kwctl status', AND a first-class non-interactive scriptable API ('kwctl <subsystem> <verb> [args]') - the stable seam a future native/web GUI wraps. Standard verbs: status/start/stop/enable/disable/config (start/stop = transient on-demand; enable/disable = boot autostart). Bundles the 'fw' handler: kwctl OWNS the device firewall (iptables) with a full scriptable surface - 'kwctl fw open/close/list/status/enable/disable', parameterized by port, proto (tcp/udp) and optional scope (source CIDR / interface), idempotent + fail-safe against the device's INPUT=DROP policy (mirrors KOReader's proven :2222 conntrack rule), with opt-in reboot persistence (default on-demand per RAM-first) and clean columnar/--json output. Bundles the 'ssh' handler: an on-demand managed Dropbear backend ('kwctl ssh on|off|status') that is NOT resident until asked and never autostarts at boot (RAM-first); it wires into fw to open/close its port and resolves a real persistent host key (reusing KOReader's). Bundles the 'theme' handler: persistent, user-switchable SSH-terminal color themes ('kwctl theme list|get|set <name>|show|env') - a couple of pastelized-neon dark schemes (Catppuccin Mocha default, Tokyo Night, muted Dracula) with a readable path color that fixes the old purple-on-black prompt; kindleware.sh reads the active theme at login and applies its prompt palette + LS_COLORS. Bundles the 'usbnet' handler: the USB out-of-band control link ('kwctl usbnet on|off|status|enable|disable') - a Wi-Fi-independent management channel over the USB cable. It switches the device's single USB gadget from mass-storage to CDC-ethernet (rmmod g_file_storage; modprobe g_ether with Amazon's own MAC values; ifconfig usb0 192.168.15.200/24), runs a tiny udhcpd so the cabled host auto-configures with ZERO admin, and starts a key-only Dropbear bound to usb0 only (:2223) - so the device is reachable even in the stock launcher with Wi-Fi off and KOReader not running. Idempotent, rolls back to mass-storage on failure (never wedges the UDC), reuses the kwctl fw owner to open its port on usb0 only, and reuses the nosleep daemon's on-cable detection. The switch primitive the ghost daemon (kw-ghostd) invokes for reboot-survival. Bundles the 'runner' handler: the e-ink SCREEN-OWNER manager ('kwctl runner list|status|current|start|stop|switch|set-default|get-default|restore-amazon') - one scriptable surface for WHO owns the screen (the stock Amazon framework, KOReader, a future native launcher, or any third-party runner). Runners are drop-in POSIX-sh descriptors under /mnt/us/kwctl/runners.d/<name>.runner (sourced in an isolated subshell), so third parties pre-enable their own launcher with no change to kwctl. It enforces a single-screen-owner invariant (release-then-take with rollback on failure), a lifeline-present self-guard (refuses to suppress the stock framework unless kw-recovery-sshd :2201 / usb0 :2223 answers), an always-available 'restore-amazon' panic path, and a boot-apply upstart hook with a boot-loop escape. On-demand dispatcher: NO resident daemon/watchdog, only three tiny bounded state files. Ships descriptors for amazon (the framework) + koreader + a fully-commented custom.runner.example. The exact stock-framework stop/start string is gated on on-device verification (W-R6): descriptors carry an unverified sentinel kwctl refuses to run, so the default stays amazon and boot-arming off Amazon is disarmed until W-R6 passes. Bundles the 'udc' handler: the single-UDC gadget ARBITRATOR ('kwctl udc status|mode|storage|drivemode|control|serial|recover|freeze|thaw|heal') - the plan-of-record USB mode-switch over the device's ONE USB device controller (arcotg_udc/fsl-usb2-udc; no composite gadget in this kernel). Four states over the one g_file_storage/g_ether/g_serial trio: STORAGE (device-owned REST - g_file_storage removable=1 with an EMPTY LUN i.e. NO file= attached, /mnt/us owned device-side via fsp, volumd running; matches stock boot, W-153), DRIVEMODE (the deliberate host-transfer export - raw /dev/mmcblk0p4 attached to gadget-lun0/file so the USB host owns it, /mnt/us cleanly unmounted device-side via stock 'userstore stop', volumd frozen; reached by 'kwctl udc drivemode', returned from by 'kwctl udc storage'), CONTROL (g_ether -> usb0 with fixed Amazon MACs + 192.168.15.200/24, volumd frozen), SERIAL (g_serial -> /dev/ttyGS0, volumd frozen). W-153: 'kwctl udc storage' NEVER exports p4 - the earlier file=p4 attach was drive-mode semantics that stranded the device-side fsp /mnt/us; export is now the separate explicit 'drivemode' verb. ONE tmpfs lock serializes every transition; each transition runs a fixed quiesce -> rmmod current g_* -> POLL until the UDC actually reports free (never assume) -> modprobe target (+ MACs for control) -> confirm bind+link -> update the tmpfs state, with volumd STOP preceding any hold of CONTROL/SERIAL. Gapless invariant (never two owners acting, never the UDC left bound to nothing): on any step failure it idempotently re-asserts the prior gadget and returns non-zero for the caller to retry, and fails TOWARD CONTROL (the usb0 self-heal route) as a last resort. It is the Tier-1 supervisor's normal owner of the mode switch AND the SOLE owner of the volumd STOP/CONT, with the mandatory dual-CONT safety net: an EXIT-trap that reconciles volumd to the actual resting gadget on every exit path (storage / no gadget => unconditional CONT, so a freeze is never stranded) PLUS a boot-time unconditional CONT of any volumd stuck in state T ('kwctl udc heal', wired by a daemon-independent upstart hook mirroring kw-ghostd's). 'freeze'/'thaw' expose the Layer-1 default-cabled-posture primitive for the supervisor daemon. MOUNT-COHERENCE (W-082), NON-DESTRUCTIVE: storage legs are bracketed with the stock mount primitives so a storage swap never leaves /mnt/us (fuse.fsp over a loop/0 view of raw mmcblk0p4) STALE. ENTER storage = /etc/upstart/userstore stop (the stock enter-drive-mode teardown: sync + drop_caches + mntus umount + umount /mnt/us, detaching loop/0) then modprobe g_file_storage; LEAVE storage = rmmod g_file_storage then mntus --fsck mount + /bin/mount /mnt/us + an fsp health-probe. It NEVER calls 'userstore recreate' (which REFORMATS the user store: dd+sfdisk+mkfs.vfat) or 'userstore start' (fsck-fail->reboot branch). A 'recover' verb force-remounts a stale /mnt/us the same non-destructive way (detach LUN via printf '' + rmmod, lazy-umount, mntus mount, bounded retries, reboot opt-in). Because a storage transition unmounts /mnt/us (which would unmap the /mnt/us-resident handler mid-op), install.sh places a ROOTFS copy of the arbitrator at /usr/local/kindleware/sbin/kw-udc and every mutating verb re-execs from it; with no rootfs copy, storage-touching verbs refuse rather than wedge. 'kwctl udc status' reports mnt_us: healthy|stale|absent. W-139 rootfs-residency: the CORE dispatcher is authoritative on the rootfs (/usr/local/kindleware/sbin/kwctl, /usr/bin/kwctl -> it) with the boot/drive-mode-critical handlers (fw, runner, udc) copied to a rootfs handler dir (/usr/local/kindleware/kwctl.d); the dispatcher falls back to that dir so `kwctl <subsystem>` still resolves when /mnt/us is unmounted in USB drive mode, and the boot jobs exec the rootfs path. On-demand handlers (ssh/theme/usbnet) stay on /mnt/us. Everything relocated is pure POSIX sh (no libc/musl link) so it loads with only rootfs busybox - drive-mode-safe by construction. Pure POSIX sh, no whiptail/dialog dependency, negligible footprint.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kwctl_0.6.3_kindlepw2.kpkg",
+          "version": [
+            0,
+            6,
+            3
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "lsb-release": {
+      "name": "lsb_release (Kindleware identity)",
+      "author": "Kris Jacewicz",
+      "description": "A lightweight POSIX-sh `lsb_release` for the Kindle PW3, which the stock device lacks. Reports the Kindleware platform identity (Distributor ID / Description / Release / Codename) by reading an os-release-style file - preferring /etc/kindleware-os-release (shipped by the kindleware package) - so the platform 'wears the Kindleware hat' around the untouched kernel uname. Supports -a/-i/-d/-r/-c/-v/-s. Installs to /mnt/us/bin/lsb_release (first on PATH). Degrades gracefully when no release file is present. LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/lsb-release_0.1.2_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            2
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "mandoc": {
+      "name": "mandoc (man-page formatter)",
+      "author": "Kris Jacewicz",
+      "description": "Lightweight, self-contained man-page formatter for the Kindle PW3. The stock device has NO man-rendering toolchain (no nroff/tbl/groff/eqn/troff), so the stock `man` resolves a page but then dies with 'sh: tbl not found / sh: nroff not found'. mandoc renders man(7)/mdoc(7) pages directly - a single small static ARM binary, far smaller than groff - so `man <tool>` actually DISPLAYS a formatted page. The mandoc binary IS the `man` command (same binary, dispatched by argv[0]); both /mnt/us/bin/mandoc and /mnt/us/bin/man are installed, and because /mnt/us/bin is first on PATH (kindleware shell-env) our `man` shadows the stock one without replacing it. Fully static (musl, soft-float ARM) - no shared-lib or roff dependency. LOCAL TEST BUILD (9xxx band).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/mandoc_0.1.2_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            2
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "ncurses-tools": {
+      "name": "ncurses CLI tools (tput/clear/reset)",
+      "author": "Kris Jacewicz",
+      "description": "Modern ncurses 6.4 command-line tools for the PW3 (musl/arm): tput, clear, reset, tset, infocmp, tic, toe, tabs. Installed into /mnt/us/bin so they shadow the stock 2006 ncurses-5.6 tools (which cannot read our 32-bit terminfo DB, causing 'xterm-256color: unknown terminal type'). Same ncurses version as the shipped libncursesw, so they read /mnt/us/share/terminfo correctly. On-demand CLI tools, not resident.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/ncurses-tools_6.4.0_kindlepw2.kpkg",
+          "version": [
+            6,
+            4,
+            0
+          ],
+          "dependencies": [
+            {
+              "id": "musl",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "ncurses",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "terminfo": {
+      "name": "terminfo database (compiled)",
+      "author": "Kris Jacewicz",
+      "description": "Shared compiled terminfo database for the PW3, installed to /mnt/us/share/terminfo (where TERMINFO_DIRS points, set by the kindleware shell-env). 15 entries - ansi, dumb, linux, putty, rxvt, screen, screen-256color, tmux, tmux-256color, vt100, vt102, vt220, xterm, xterm-256color, xterm-color - compiled 32-bit so the modern ncurses 6.4 library and tools resolve them (the stock 2006 ncurses-5.6 cannot). Reusable data dependency: anything that uses ncurses (nano, mc, ncurses-tools via the ncurses lib) reads this DB instead of shipping a private copy. Pure data, nothing resident.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/terminfo_0.1.1_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            1
+          ],
+          "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
           ]
