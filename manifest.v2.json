@@ -319,7 +319,7 @@
     "fp-compiler": {
       "name": "Free Pascal compiler (native ARM)",
       "author": "Kris (cross-built)",
-      "description": "Free Pascal 3.2.2 running natively on the PW3 (arm soft-float): the ppcarm compiler, the fpc driver, instantfpc, ppumove, plus the RTL and a core set of FCL units (fcl-base, fcl-process, fcl-json, fcl-xml, regexpr, generics...). A lightweight but fully usable compiler — enough for most Pascal and for InstantFPC scripts. Compiled programs are fully static (FPC's own startup + raw syscalls), needing no libc. Depends on binutils for the on-device linker. Install fp-units on top for the complete unit library, or just install the fpc meta-package for everything.",
+      "description": "Free Pascal 3.2.2 running natively on the PW3 (arm soft-float): the ppcarm compiler, the fpc driver, instantfpc, ppumove, plus the RTL and a core set of FCL units (fcl-base, fcl-process, fcl-json, fcl-xml, regexpr, generics...). A lightweight but fully usable compiler \u2014 enough for most Pascal and for InstantFPC scripts. Compiled programs are fully static (FPC's own startup + raw syscalls), needing no libc. Depends on binutils for the on-device linker. Install fp-units on top for the complete unit library, or just install the fpc meta-package for everything.",
       "artifacts": [
         {
           "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/fp-compiler_3.2.2_kindlepw2.kpkg",
@@ -623,6 +623,39 @@
               "min": [
                 0,
                 0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
+    },
+    "kw-doctor-drivesafe": {
+      "name": "Kindleware doctor (drive-safe /mnt/us heal)",
+      "author": "Kris Jacewicz",
+      "description": "Route C of the storage gold report: a THIN diagnostic + orchestration front-end that heals a stale /mnt/us (W-165) and prevents the drive-mode-exit stale (W-166), delegating EVERY mutation to the single owner 'kwctl udc recover'. It never independently SIGSTOPs volumd, drives /dev/loop/0 or runs mntus/fsck - two healers fighting over loop0 is forbidden (drive-mode-transition-safety invariant, point 1), and it NEVER reformats (no 'userstore recreate'; the never-reformat guardrail). Adds the 4 additive gaps of the gold report: (a) a sysfs loop-detached detector reading /sys/block/loop0/loop/backing_file (NOT 'losetup -a', busybox-blind), so health names the proven LOOP_DETACHED root state (Mac-eject-bypassed drive-mode exit orphaning loop0); (b) an L1 gentle 'mntus --loop mount' rung (loop re-attach only, no fsck) before the L2 'mntus --fsck mount' rung - both folded into the single owner's 'recover' so they run under its lock + EXIT/INT/TERM trap; (c) a HOST-RELEASE precondition - never a device-side mount/fsck while the USB host still holds p4 (two writers on one FAT LUN = split-brain), overridable only with KW_DOCTOR_FORCE=1; (d) a udev g_file_storage-REMOVE drive-mode-exit hook (heal-before-stale, closing the Mac-eject gap) PLUS a boot-time reconcile (an uncontrolled reboot re-enters the gadget but does not self-heal a stale fsp/loop layer). Monitor shape: event-triggered (udev) + boot one-shot + on-demand (kwctl doctor check/heal) + opportunistic - NO resident poller, NO daemon, zero resident RAM. Control plane: 'kwctl doctor check|heal|enable|disable|status'. check is READ-ONLY (diagnose + recommend, never mutate); heal delegates to the owner; enable/disable arm the automatic hooks (OFF by default). The 'drivesafe' suffix is the residency-class marker: a non-core package that must survive USB drive mode, so the handler + upstart job + udev rule reside on the ext3 rootfs (/usr/local/kindleware, /etc/upstart, /etc/udev/rules.d) and all state on /var/local (ext3); the ONLY thing on FAT /mnt/us is the man page (a losable doc). DEPLOY-ONLY: the installer deploys everything but arms NOTHING - the udev + boot hooks stay a no-op until 'kwctl doctor enable', while check/heal (manual) work at once. Fully reversible: uninstall returns to exact pre-component stock with zero residue, idempotent. The udev event match is an on-device unknown flagged in the rule (worst case = a missed heal covered by the boot-reconcile + manual heal, NEVER a destructive action). Depends on kwctl (the single owner + control plane).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-doctor-drivesafe_0.1.3_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            3
+          ],
+          "dependencies": [
+            {
+              "id": "kwctl",
+              "min": [
+                0,
+                7,
                 0
               ],
               "max": [
