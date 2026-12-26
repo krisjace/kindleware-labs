@@ -722,6 +722,25 @@
           ]
         }
       ]
+    },
+    "kapp-runtime": {
+      "name": "kapp-runtime",
+      "author": "Kris Jacewicz",
+      "description": "The Kindleware 'kapp' runtime: register / run / unregister / list a kapp, backed by a rootfs-resident kapp-REGISTRY that is the single source of truth. Every front-end is a GENERATED VIEW over that registry - today the stock WinterBreak SH_Integration '.sh'-in-/mnt/us/documents library entry (a losable, regenerable shim that just execs the rootfs 'kapp run'); a native launcher and an optional KOReader bonus path can be added later as further views over the same registry with no device-side change to a kapp. Pure POSIX sh, zero deps (BusyBox-safe); a kapp's metadata is a sh-safe KEY=VALUE kapp.manifest (never sourced/eval'd). rootfs-residency invariant: the CLI (/usr/local/kindleware/bin/kapp), the registry (/usr/local/kindleware/kapp/registry) and every kapp's run payload live on ext3 rootfs; only the regenerable SH_Integration shim lands on FAT /mnt/us. A drive-mode wipe of /mnt/us is fully recoverable with 'kapp regen-views'. Reusable low-level dependency (packaging-reuse principle): kwapplet-* packages depend on it.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kapp-runtime_0.0.4_kindlepw2.kpkg",
+          "version": [
+            0,
+            0,
+            4
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
     }
   }
 }
