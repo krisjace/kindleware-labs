@@ -1154,6 +1154,39 @@
           ]
         }
       ]
+    },
+    "kw-bootmw": {
+      "name": "kw-bootmw (boot-middleware screen-ownership PoC)",
+      "author": "Kris Jacewicz",
+      "description": "SCRATCH --dev proof-of-concept (W-242/W-243, DR-BOOT-MIDDLEWARE-SEAM) of a GRUB-style boot-middleware stage inserted BETWEEN Amazon's system bring-up (lab126 - the root userspace job that brings up the ~15 essential daemons incl. wifid = the :2202 WiFi SSH lifeline, powerd, usbnetd, volumd; NEVER gated, gating it is brick-class) and Amazon's GUI runner (framework + lab126_gui, which also host kaf/DemoService, the ~31-min demo-reboot emitter). Option A = SCREEN-OWNERSHIP ONLY (does NOT touch volumd / drive mode - a separate later step). It proves the full seam gate -> our stage runs -> FPC 'setting up' splash -> trivial setup -> hand off (framework then lab126_gui, in dependency order) -> Home. The GATE is a pair of rootfs upstart manual-overrides (/etc/init/framework.override + /etc/init/lab126_gui.override, each the word 'manual') placed next to the stock .conf; it is fully REVERSIBLE by removing those two additive files (no stock file is ever edited) - done by 'disarm', by uninstall, and automatically by the boot-fail-counter. BRICK-SAFETY reuses the W-168/W-172 + kwctl-runner boot-apply pattern: a rootfs boot-fail counter on /var/local (survives drive mode) incremented each armed boot and cleared only when a healthy owner appears (pidof cvm); 3 consecutive bad boots auto-remove both overrides -> stock boot (boot-loop escape); plus a lifeline self-guard that REFUSES to arm unless the :2202/:2201/:2223 SSH listener answers. SHIP-INERT: installing writes NO override and changes nothing about boot; arming is an explicit verb ('kw-bootmw-run arm' or 'kwctl bootmw arm'), disarming removes it. The stage runs 'start on started lab126' so the SSH lifeline is always up before the GUI is gated. All files rootfs-resident (/usr/local/kindleware + /var/local), NEVER the FAT /mnt/us (rootfs-residency invariant). The splash binary is the repo's pure-Pascal EPDC spike (tools/screen-demo/epdc_spike.pas) cross-built static-ARM - it paints a stride-correct pattern and issues ONE safe GC16 refresh (mutates no EPDC state) to visibly prove screen ownership. Pure POSIX sh control plane; nothing resident. Requires the 'kwctl' kpkg (rootfs control plane at /usr/local/kindleware/sbin/kwctl).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kw-bootmw_0.1.2_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            2
+          ],
+          "dependencies": [
+            {
+              "id": "kwctl",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
     }
   }
 }
