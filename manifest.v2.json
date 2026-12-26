@@ -1121,6 +1121,39 @@
           ]
         }
       ]
+    },
+    "kwapplet-kw180-demo": {
+      "name": "kwapplet-kw180-demo",
+      "author": "Kris Jacewicz",
+      "description": "First concrete kapp (kind=kapp): repackages the KW180-TEST launcher demo as a kapp. On install it self-registers with kapp-runtime, appears as a clickable entry in the stock Amazon library/runner (via a generated SH_Integration shim), and on tap runs its rootfs-resident payload - a readable on-glass banner proving the kapp was reached from a library tap, plus a best-effort start of the KW180 (kw-launcher) localhost server - then returns to the stock Kindle home via the proven lever lipc-set-prop com.lab126.appmgrd start app://com.lab126.booklet.home. rootfs-residency invariant: the run payload lives on ext3 rootfs (/usr/local/kindleware/kapps/kwapplet-kw180-demo); only the regenerable SH_Integration shim touches FAT /mnt/us. Depends on kapp-runtime.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kwapplet-kw180-demo_0.0.3_kindlepw2.kpkg",
+          "version": [
+            0,
+            0,
+            3
+          ],
+          "dependencies": [
+            {
+              "id": "kapp-runtime",
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
     }
   }
 }
