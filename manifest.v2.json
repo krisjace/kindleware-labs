@@ -774,6 +774,25 @@
           ]
         }
       ]
+    },
+    "font-noto-cjk-tc": {
+      "name": "Noto Sans TC (CJK / Traditional Chinese font)",
+      "author": "Kris Jacewicz",
+      "description": "Traditional-Chinese (and full CJK) glyph coverage for the Kindle PW3 so Chinese text renders with NO tofu - on-device framebuffer/e-ink text today and the native screen stack later. Ships Noto Sans TC (single Regular weight, static), which covers 20k+ codepoints: Traditional Chinese, Latin, and common Unicode symbols (arrows, check marks, stars, CJK punctuation). Installs the TTF into /mnt/us/fonts (the Kindle personal-fonts folder, also read by the book framework and KOReader) and registers a fontconfig conf.d fragment at /mnt/us/etc/fonts/conf.d so the future fontconfig-backed stack resolves CJK as a sans-serif fallback. Folded under the kindleware meta so a suite update makes the glyphs present. SIL Open Font License 1.1 (clean for the MIT/GPL distribution story).",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/font-noto-cjk-tc_0.1.2_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            2
+          ],
+          "dependencies": [],
+          "supported_platforms": [
+            "kindlepw2"
+          ]
+        }
+      ]
     }
   }
 }
