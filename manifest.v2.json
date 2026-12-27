@@ -833,11 +833,11 @@
       "description": "Boot middleware for the jailbroken Kindle PaperWhite 3: the sh stage that runs after Amazon's system bring-up and owns the boot when armed. It gates the stock GUI via Amazon's own DONT_START_FRAMEWORK hook, keeps USB drive mode export-nothing (a no-op volumd imposter plus kwctl storage coherence; the dedicated exchange surface stays on-demand only), presents the kw-bootmenu runner selector, and launches the chosen runner (KOReader by default) detached. Anti-brick by design: the :2202 SSH lifeline comes up before anything is gated, and any runner failure or more than three bad boots auto-reverts to the stock GUI, so there is always a recoverable screen owner. Ship-inert: installing changes nothing about boot; arming is an explicit step that self-checks the lifeline first. All crucial files are rootfs-resident (/usr/local/kindleware + /var/local), never the FAT /mnt/us. Pure POSIX sh; nothing stays resident. Requires the kwctl control-plane package.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.19_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.20_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            19
+            20
           ],
           "dependencies": [
             {
