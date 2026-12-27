@@ -800,11 +800,11 @@
       "description": "The kwboot runner-selector UI: the on-glass menu shown at boot so the user picks which runner owns the e-ink panel. A launch-then-exit binary with zero resident footprint - it paints a minimalist GRUB-style list of runner rows with a countdown line, reads touch and power-button input, writes the chosen runner to the kw-bootmw boot seam (/var/local/kindleware/bootmw/selection), then exits. The countdown (configurable via COUNTDOWN_SECS in /usr/local/kindleware/etc/kw-bootmenu.conf, default 3s, clamped 1-9) auto-boots the default if untouched; the first interaction destroys it for good and the menu then waits indefinitely for an explicit pick, which launches the highlighted runner (tap a row then BOOT, or power double-click). Fully static ARM (FPC, raw syscalls, no runtime deps); the binary and its font/QR assets are rootfs-resident, never the FAT /mnt/us. Reads runner rows from the kwctl descriptors with a built-in fallback so the menu is never empty. Requires the kwctl control-plane package.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmenu_0.1.8_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmenu_0.1.9_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            8
+            9
           ],
           "dependencies": [
             {
