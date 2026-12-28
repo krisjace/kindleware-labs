@@ -85,7 +85,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "9038e66c1be83c3d2f9413394ca56d875e38d1bbb2fc871becbf63a4ee605f71"
         }
       ]
     },
@@ -104,7 +105,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "732913d23639289cb41140379b3a5d940ef298ed632ee7b3805b2fadf87ec84d"
         }
       ]
     },
@@ -123,7 +125,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "eaa1fef1a712e290825bd5b54606d9bc8e71bb7bbf8ffe098183850c093644b7"
         }
       ]
     },
@@ -142,7 +145,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "fbdc7521f55ca0ed68bba7efa371b01ad3e07ff39b05d29de7e86737340ca8ac"
         }
       ]
     },
@@ -201,7 +205,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "d1ae316c1115cc8fdec34dfa4e30311722f49dac8a87454dc7d1139bc1d32e1e"
         }
       ]
     },
@@ -220,7 +225,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "711932663d9588e1a457d1314421bf82ba70d97256181a0385b19b46a23c3496"
         }
       ]
     },
@@ -253,7 +259,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "d1b8351e4b8b47dc57fadaccfda4747e3f4f97a9658d95fbb4f90ffadd43ddac"
         }
       ]
     },
@@ -312,7 +319,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "30de3dc2c4a45b502ea6dce90ff8cbe94e11c14b25fdd8ab4f4a61e7279c997a"
         }
       ]
     },
@@ -345,7 +353,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "a6687cb6024e9bcaa191e404ff81c9d3a60a675402102d524e4028492ffe174d"
         }
       ]
     },
@@ -378,7 +387,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "c9eb74ed17b2b00bd13ae74c6998ddc95313b5c0f2a737a3902fa33c52731cc6"
         }
       ]
     },
@@ -411,7 +421,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "4d22128aace3a062aa97d58a36bca120d1c59d59ab6da80f24568a12d53639f2"
         }
       ]
     },
@@ -430,7 +441,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "36e66b75993803f57456291be23691e4fc0314f2aea65c0a263ffdb763c66d99"
         }
       ]
     },
@@ -463,7 +475,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "e17cdde60452ba6c28f6ea41eda31c55a4d9efd4880e76b6f7ca17d136874112"
         }
       ]
     },
@@ -535,7 +548,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "73576a37fbed7f27f8b8e20ee852102b1299bd05a98be23e277532080c454708"
         }
       ]
     },
@@ -568,7 +582,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "a66a39aa61ca61029fd585525db0fddad7ea236c886f92ca80c713e084f7d629"
         }
       ]
     },
@@ -601,7 +616,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "0de0428b604f5d3d1f6b335d0461881765b45f81b94c87a892c518799b950fd8"
         }
       ]
     },
@@ -634,7 +650,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "c41b3fd38ca72c6eb2089e2489d991aed671fcaea0fcba01f82046fc1039529a"
         }
       ]
     },
@@ -667,7 +684,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "4a2f90816c85bf105654183c9bfe75868dba480f1c19ae4fee67b79c9c28a8dd"
         }
       ]
     },
@@ -700,7 +718,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "8e17a1a579bcc70c8ebbf59ed609d575138dcbc6d37b0125a72970961fb1019a"
         }
       ]
     },
@@ -719,7 +738,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "b1916e3f479bdafddcc0933ccfefd8e461fd6a94395bc1dac12673e6482fc23f"
         }
       ]
     },
@@ -738,7 +758,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "d8a289b6704c8ebae45070f021eb2da99ed1220f903b64e4ca8fd720a5345f4c"
         }
       ]
     },
@@ -771,7 +792,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "ac28782c2f0c91d07f2af82a3e9c92c1a1eae5bceef832c2cc9e05acc1e66384"
         }
       ]
     },
@@ -790,7 +812,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "4af3ed4b8271658aab99692f0fad7a589fb82e653f5d8beee701bfb807e62d75"
         }
       ]
     },
@@ -823,7 +846,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "d4975c7b5276c38e7fcd7867571fd9a099b242402f8ce329b942ee4d8be113e5"
         }
       ]
     },
@@ -839,6 +863,7 @@
             1,
             25
           ],
+          "sha256": "35784c3fedd4c0e6d63d3406591586e0ef6edf76fcb216c669d1dbc033e047ce",
           "dependencies": [
             {
               "id": "kwctl",
