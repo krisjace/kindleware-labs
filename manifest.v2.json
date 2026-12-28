@@ -855,36 +855,23 @@
     "kw-bootmw": {
       "name": "kw-bootmw (Kindleware boot stage: boot menu + runner launch)",
       "author": "Kris Jacewicz",
-      "description": "The Kindleware boot stage for the jailbroken Kindle PaperWhite 3. When armed, the stock GUI is stopped cleanly at pre-start (framework and lab126_gui only; the lab126 root job with the SSH lifeline and wifi is never touched), USB drive mode exports nothing, and the boot menu (kw-bootmenu, shipped in this package) owns the screen: untouched, its countdown launches the default runner (KOReader); after a first touch it holds until an explicit pick. The picked runner is launched through kwctl runner switch; if it does not come up the menu returns. Picking the Amazon row starts the stock interface for that boot only. More than three boots in a row with no runner confirmed up restore stock. Installing arms the stage (it refuses without an SSH lifeline); uninstalling restores the stock files. Everything lives on the rootfs or /var/local, never on /mnt/us. Nothing stays resident.",
+      "description": "The Kindleware boot stage for the jailbroken Kindle PaperWhite 3. When armed, the stock GUI is stopped cleanly at pre-start (framework and lab126_gui only; the lab126 root job with the SSH lifeline and wifi is never touched), USB drive mode exports nothing, and the boot menu (kw-bootmenu, shipped in this package) owns the screen: untouched, its countdown launches the default runner (KOReader); after a first touch it holds until an explicit pick. The picked runner is launched through kwctl runner switch; if it does not come up the menu returns. Picking the Amazon row starts the stock interface for that boot only. More than three boots in a row with no runner confirmed up restore stock. A runner whose descriptor names a REQUIRES path that is missing is not offered, and when a runner exits the menu returns. Installing arms the stage (it refuses unless the SSH lifeline, its keys, the menu, kwctl and the Amazon descriptor are all in place); uninstalling restores the stock files. Everything lives on the rootfs or /var/local, never on /mnt/us. Nothing stays resident.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.37_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.48_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            37
+            48
           ],
-          "sha256": "8cb2b9373a20938c9d8c1be68206b945d474ffcfdd9509ace7881f86d3f3177b",
+          "sha256": "5cef4753acbc4c531b3d9f47e8e50c7b9383f823377344c015ea1ab8244f75fb",
           "dependencies": [
             {
               "id": "kwctl",
               "min": [
                 0,
                 7,
-                0
-              ],
-              "max": [
-                9999,
-                0,
-                0
-              ]
-            },
-            {
-              "id": "kw-runner-koreader",
-              "min": [
-                0,
-                0,
-                6
+                8
               ],
               "max": [
                 9999,
@@ -895,7 +882,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "change_note": "The menu hides runners whose program is missing, and KOReader is no longer a required package. When a runner exits, the menu returns without a countdown. Arming also checks the SSH keys and the SSH boot job; a declined arm is retried at a later boot. A manual disarm survives an upgrade. An install that fails while copying leaves the installed version in place. Text comes from a shared glyph file, kwfont.kwf. Needs kwctl 0.7.8 or newer."
         }
       ]
     },
