@@ -852,18 +852,18 @@
       ]
     },
     "kw-bootmw": {
-      "name": "kw-bootmw (integrated boot-middleware: GUI gate + export-nothing drive mode + runner launch)",
+      "name": "kw-bootmw (Kindleware boot stage: boot menu + runner launch)",
       "author": "Kris Jacewicz",
-      "description": "Boot middleware for the jailbroken Kindle PaperWhite 3: the sh stage that runs after Amazon's system bring-up and owns the boot when armed. It gates the stock GUI at pre-start via the ext3 NOFW flag - BOTH the framework job (so cvm never paints) AND lab126_gui (so Xorg/awesome/pillow never bring up the stock progress-bar/home over the menu); the KOReader path needs none of that layer. It keeps USB drive mode export-nothing (a no-op volumd imposter plus kwctl storage coherence; the dedicated exchange surface stays on-demand only), presents the integrated kw-bootmenu runner selector (a helper binary shipped inside this package; kw-bootsplash stays the separate boot-invoked anchor), and launches the chosen runner (KOReader by default) detached. Anti-brick by design: the :2202 SSH lifeline comes up before anything is gated; only lab126_gui (the GUI child) is gated, never lab126 (the root job the lifeline and wifi hang off); any runner failure or more than three bad boots auto-reverts to the stock GUI, so there is always a recoverable screen owner. The .kpkg is ship-inert (it changes nothing until installed), but installing self-arms the boot gate (latches a durable arm-intent then runs the guarded arm, which still refuses to gate blind without the SSH lifeline) and uninstalling self-disarms to byte-faithful stock. All crucial files are rootfs-resident (/usr/local/kindleware + /var/local), never the FAT /mnt/us; the kw-bootmenu helper binary and its font/QR assets are rootfs-resident too so the selector paints even when /mnt/us unmounts in drive mode. Pure POSIX sh; nothing stays resident. Requires the kwctl control-plane package.",
+      "description": "The Kindleware boot stage for the jailbroken Kindle PaperWhite 3. When armed, the stock GUI is stopped cleanly at pre-start (framework and lab126_gui only; the lab126 root job with the SSH lifeline and wifi is never touched), USB drive mode exports nothing, and the boot menu (kw-bootmenu, shipped in this package) owns the screen: untouched, its countdown launches the default runner (KOReader); after a first touch it holds until an explicit pick. The picked runner is launched through kwctl runner switch; if it does not come up the menu returns. Picking the Amazon row starts the stock interface for that boot only. More than three boots in a row with no runner confirmed up restore stock. Installing arms the stage (it refuses without an SSH lifeline); uninstalling restores the stock files. Everything lives on the rootfs or /var/local, never on /mnt/us. Nothing stays resident.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.25_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.37_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            25
+            37
           ],
-          "sha256": "35784c3fedd4c0e6d63d3406591586e0ef6edf76fcb216c669d1dbc033e047ce",
+          "sha256": "8cb2b9373a20938c9d8c1be68206b945d474ffcfdd9509ace7881f86d3f3177b",
           "dependencies": [
             {
               "id": "kwctl",
@@ -871,6 +871,19 @@
                 0,
                 7,
                 0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "kw-runner-koreader",
+              "min": [
+                0,
+                0,
+                6
               ],
               "max": [
                 9999,
