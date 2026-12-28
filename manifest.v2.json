@@ -830,21 +830,21 @@
     "kw-bootmw": {
       "name": "kw-bootmw (integrated boot-middleware: GUI gate + export-nothing drive mode + runner launch)",
       "author": "Kris Jacewicz",
-      "description": "Boot middleware for the jailbroken Kindle PaperWhite 3: the sh stage that runs after Amazon's system bring-up and owns the boot when armed. It gates the stock GUI via Amazon's own DONT_START_FRAMEWORK hook, keeps USB drive mode export-nothing (a no-op volumd imposter plus kwctl storage coherence; the dedicated exchange surface stays on-demand only), presents the kw-bootmenu runner selector, and launches the chosen runner (KOReader by default) detached. Anti-brick by design: the :2202 SSH lifeline comes up before anything is gated, and any runner failure or more than three bad boots auto-reverts to the stock GUI, so there is always a recoverable screen owner. Ship-inert: installing changes nothing about boot; arming is an explicit step that self-checks the lifeline first. All crucial files are rootfs-resident (/usr/local/kindleware + /var/local), never the FAT /mnt/us. Pure POSIX sh; nothing stays resident. Requires the kwctl control-plane package.",
+      "description": "Boot middleware for the jailbroken Kindle PaperWhite 3: the sh stage that runs after Amazon's system bring-up and owns the boot when armed. It gates the stock GUI at pre-start via the ext3 NOFW flag - BOTH the framework job (so cvm never paints) AND lab126_gui (so Xorg/awesome/pillow never bring up the stock progress-bar/home over the menu); the KOReader path needs none of that layer. It keeps USB drive mode export-nothing (a no-op volumd imposter plus kwctl storage coherence; the dedicated exchange surface stays on-demand only), presents the integrated kw-bootmenu runner selector (a helper binary shipped inside this package; kw-bootsplash stays the separate boot-invoked anchor), and launches the chosen runner (KOReader by default) detached. Anti-brick by design: the :2202 SSH lifeline comes up before anything is gated; only lab126_gui (the GUI child) is gated, never lab126 (the root job the lifeline and wifi hang off); any runner failure or more than three bad boots auto-reverts to the stock GUI, so there is always a recoverable screen owner. The .kpkg is ship-inert (it changes nothing until installed), but installing self-arms the boot gate (latches a durable arm-intent then runs the guarded arm, which still refuses to gate blind without the SSH lifeline) and uninstalling self-disarms to byte-faithful stock. All crucial files are rootfs-resident (/usr/local/kindleware + /var/local), never the FAT /mnt/us; the kw-bootmenu helper binary and its font/QR assets are rootfs-resident too so the selector paints even when /mnt/us unmounts in drive mode. Pure POSIX sh; nothing stays resident. Requires the kwctl control-plane package.",
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.20_kindlepw2.kpkg",
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-bootmw_0.1.25_kindlepw2.kpkg",
           "version": [
             0,
             1,
-            20
+            25
           ],
           "dependencies": [
             {
               "id": "kwctl",
               "min": [
                 0,
-                0,
+                7,
                 0
               ],
               "max": [
