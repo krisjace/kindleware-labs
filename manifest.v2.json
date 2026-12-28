@@ -898,6 +898,41 @@
           ]
         }
       ]
+    },
+    "kw-runner-koreader": {
+      "name": "kw-runner-koreader (Amazon<->KOReader screen-owner switch, W-R6 disarm)",
+      "author": "Kris Jacewicz",
+      "description": "Runner files that let 'kwctl runner' hand the screen from the stock Amazon interface to KOReader and back, for kwctl versions before 0.7.8. Newer kwctl versions own these files; this package then leaves them alone and will be retired.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/stable/kw-runner-koreader_0.0.9_kindlepw2.kpkg",
+          "version": [
+            0,
+            0,
+            9
+          ],
+          "sha256": "34f546b754b8b9130131be8a2f11e60c2f3623648544151c5f3c06a82a284676",
+          "dependencies": [
+            {
+              "id": "kwctl",
+              "min": [
+                0,
+                7,
+                0
+              ],
+              "max": [
+                9999,
+                0,
+                0
+              ]
+            }
+          ],
+          "supported_platforms": [
+            "kindlepw2"
+          ],
+          "change_note": "The removal script now removes only this package's man page; no screen owner is started or stopped by an upgrade or a removal."
+        }
+      ]
     }
   }
 }
