@@ -228,7 +228,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "6f9da360843d4f22c898b5b8cd9f3629afe402378db95697e84e56e9cbc4b146"
         }
       ]
     },
@@ -247,7 +248,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "852b2970a36c903cb8a93530a1dcb71f286c0800fd2e66167ff1517e5c2f3505"
         }
       ]
     },
@@ -266,7 +268,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "9ae6a639be769d22cf7c978634c57c45cca7f14b66046988941d5ef69982fe40"
         }
       ]
     },
@@ -299,7 +302,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "6823b43c4d9d82ab09910cf0f783720f117d345382c423ad96574cb334b5bcf9"
         }
       ]
     },
@@ -358,7 +362,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "cecf99f4023f858ad1856c38613223757a4c11eccd3a4e601d82181e9c1b8700"
         }
       ]
     },
@@ -377,7 +382,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "1afa3af2897ed08ddd9e31c80d69e4606d992e67b079be8a55635cca8b5fa0f6"
         }
       ]
     },
@@ -410,7 +416,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "d1b8351e4b8b47dc57fadaccfda4747e3f4f97a9658d95fbb4f90ffadd43ddac"
         }
       ]
     },
@@ -469,7 +476,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "30de3dc2c4a45b502ea6dce90ff8cbe94e11c14b25fdd8ab4f4a61e7279c997a"
         }
       ]
     },
@@ -502,7 +510,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "a6687cb6024e9bcaa191e404ff81c9d3a60a675402102d524e4028492ffe174d"
         }
       ]
     },
@@ -535,7 +544,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "c9eb74ed17b2b00bd13ae74c6998ddc95313b5c0f2a737a3902fa33c52731cc6"
         }
       ]
     },
@@ -568,7 +578,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "4d22128aace3a062aa97d58a36bca120d1c59d59ab6da80f24568a12d53639f2"
         }
       ]
     },
@@ -587,7 +598,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "94835e3ed79ef7fd47dd11a3d27a894dc2cf95073b230d64dd3b039fbedf92f4"
         }
       ]
     },
@@ -633,7 +645,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "ba92abcf1d452c6be906ed90c9e5b6b28f13c1ca398767444b1fb73e6c7d77af"
         }
       ]
     },
@@ -705,7 +718,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "6daf145b3db3617f56009debee4f73bd8be7477c34bc96ad6ca469499055cbd3"
         }
       ]
     },
@@ -738,7 +752,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "efcafea422bc6041097b13185345a56559bdb9f072f3696b4fd8d9c1aaafcb35"
         }
       ]
     },
@@ -771,7 +786,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "4afd94aa4b086dbaf77e5b0441f8968c76725b04d0621944ca7e40f1a720ba5e"
         }
       ]
     },
@@ -804,7 +820,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "05342c4d459e3291466d0abfc7f8dec1581fca21ddd08da4195ed61bb19a2231"
         }
       ]
     },
@@ -823,7 +840,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "0145e915350a3a40c1d96680830726f2238ef0dd115fa3d5573ae18b0dd25111"
         }
       ]
     },
@@ -842,7 +860,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "5e9b61426afae5d5869451bb351049fe3acb2104fde2abe9bcb256aa85beb5fe"
         }
       ]
     },
@@ -861,7 +880,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "9e1ac5ca8ea1d8dc34060f8704c2f9ea996f43f02ecbb2f69aa37ce4261ac304"
         }
       ]
     },
@@ -880,7 +900,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "36e4123860199b14c66be3773177d452cc7071289f74b93fb56d367dbfff8a94"
         }
       ]
     },
@@ -899,7 +920,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "de965d97b7001eea4149ebd474e1904e319ffde031f73723521858aa47598769"
         }
       ]
     },
@@ -918,7 +940,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "2254f80f169034ee4f6ac949073110286b3c40e2d88846b5db0e1ce501ac2eb2"
         }
       ]
     },
@@ -977,7 +1000,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "dbedf5a14e83101bfe440f9da25faeeb83a5e23ad3f45e781370a38660311c64"
         }
       ]
     },
@@ -996,7 +1020,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "c0e6c984e1b2fb15237c70ea47a7aeb52b160350c687828d022cd0026129522d"
         }
       ]
     },
@@ -1015,7 +1040,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "f302a3b438f7fe37248a5e7a31dfefe8ca5e8a5ee9fb7d6a13570de18757594b"
         }
       ]
     },
@@ -1034,7 +1060,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "352c87c36deb2d1f279d4eb1d6ce95317be312ee72a14bf3dc3cd9619772c2cd"
         }
       ]
     },
@@ -1080,7 +1107,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "aa93827c3ca495e204b791d997b08883c59c0f2e6c2166199f37e638fad57fc5"
         }
       ]
     },
@@ -1099,7 +1127,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "0bd12bd3740865672d6b19766049f264d565288b4162e3ca013e63c92c6e6e60"
         }
       ]
     },
@@ -1118,7 +1147,8 @@
           "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "4199cf079db1756a8030a58e8ac9810e8eb930d87189820890b0a4b421e6f558"
         }
       ]
     },
@@ -1151,7 +1181,8 @@
           ],
           "supported_platforms": [
             "kindlepw2"
-          ]
+          ],
+          "sha256": "ea11ac0f6a002fd1f9b8eeee178bcbdc2f84d8f8b3513c0c88d29629460695fe"
         }
       ]
     },
@@ -1182,6 +1213,27 @@
               ]
             }
           ],
+          "supported_platforms": [
+            "kindlepw2"
+          ],
+          "sha256": "8d691e223c7ce46ea38ffe49e81db8199dd4adc7cc508e3c5fcbe001c7b634b1"
+        }
+      ]
+    },
+    "kw-partition": {
+      "name": "kw-partition (partition and filesystem tools)",
+      "author": "Kris Jacewicz",
+      "description": "Eight standard tools to change the partition table and to create, check and resize ext3 and FAT volumes. For use by hand; installing it changes no storage.",
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/krisjace/kindleware-labs/edge/kw-partition_0.1.3_kindlepw2.kpkg",
+          "version": [
+            0,
+            1,
+            3
+          ],
+          "sha256": "b834cb7a68cb56729c5a65b11e62c3ce5aeee79bade4977ea73b11fd366c109d",
+          "dependencies": [],
           "supported_platforms": [
             "kindlepw2"
           ]
